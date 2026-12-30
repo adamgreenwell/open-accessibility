@@ -49,7 +49,7 @@ class Open_Accessibility_Shortcode {
 	 */
 	public static function render( $atts = array() ) {
 		// Prevent multiple widget instances on the same page
-		if ( self::$shortcode_rendered ) {
+		if ( ! Open_Accessibility_Utils::visitor_tools_enabled() || self::$shortcode_rendered ) {
 			return '';
 		}
 

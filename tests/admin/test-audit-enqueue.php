@@ -16,6 +16,14 @@
  */
 class Test_Audit_Enqueue extends OA_TestCase {
 
+	public function test_widget_only_disables_the_editor_without_overwriting_preferences() {
+		update_option( self::OPTION, array( 'enable_editor_audit' => 1 ) );
+		update_option( 'open_accessibility_mode', 'widget' );
+		$this->assertNull( $this->enqueue_and_read_payload() );
+		update_option( 'open_accessibility_mode', 'audit' );
+		$this->assertIsArray( $this->enqueue_and_read_payload() );
+	}
+
 	/**
 	 * Run the editor enqueue and return the localised payload.
 	 *

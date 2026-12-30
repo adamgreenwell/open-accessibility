@@ -516,6 +516,39 @@ class Open_Accessibility_Utils {
 		);
 	}
 
+	/** Mode gates never overwrite individual widget or editor preferences. */
+	public static function modes() {
+		return array(
+			'both'   => __( 'Widget and audits', 'open-accessibility' ),
+			'audit'  => __( 'Audits only', 'open-accessibility' ),
+			'widget' => __( 'Widget only', 'open-accessibility' ),
+		);
+	}
+
+	public static function sanitize_mode( $mode ) {
+		return is_string( $mode ) && isset( self::modes()[ $mode ] ) ? $mode : 'both';
+	}
+
+	public static function audits_enabled() {
+		return 'widget' !== get_option( 'open_accessibility_mode', 'both' );
+	}
+
+	public static function visitor_tools_enabled() {
+		return 'audit' !== get_option( 'open_accessibility_mode', 'both' );
+	}
+
+	/** Render the same mode selector in settings and setup. */
+	public static function mode_field() {
+		$current = get_option( 'open_accessibility_mode', 'both' );
+		echo '<select id="open_accessibility_mode" name="open_accessibility_mode" aria-describedby="oa-mode-description">';
+		foreach ( self::modes() as $value => $label ) {
+			printf( '<option value="%s" %s>%s</option>', esc_attr( $value ), selected( $current, $value, false ), esc_html( $label ) );
+		}
+		echo '</select><p id="oa-mode-description" class="description">';
+		esc_html_e( 'Audits only hides all visitor tools, including the skip link. Widget only turns off editor checks and the site report. Your individual settings still apply when tools are enabled.', 'open-accessibility' );
+		echo '</p>';
+	}
+
 	/**
 	 * Get the plugin options, merged over their defaults.
 	 *
