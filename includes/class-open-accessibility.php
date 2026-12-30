@@ -89,6 +89,7 @@ class Open_Accessibility {
 		 * Site report scanning and storage
 		 */
 		require_once OPEN_ACCESSIBILITY_PLUGIN_DIR . 'includes/class-open-accessibility-scanner.php';
+		require_once OPEN_ACCESSIBILITY_PLUGIN_DIR . 'includes/class-open-accessibility-history.php';
 
 		/**
 		 * Accessibility statement generation.

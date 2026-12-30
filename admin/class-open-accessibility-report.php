@@ -211,6 +211,7 @@ class Open_Accessibility_Report {
 		}
 
 		$progress = array(
+			'run'        => wp_generate_uuid4(),
 			'cursor'     => 0,
 			'total'      => Open_Accessibility_Scanner::count_scannable_posts(),
 			'scanned'    => 0,
