@@ -54,6 +54,16 @@ $page_count = $total_rows > 0 ? (int) ceil( $total_rows / Open_Accessibility_Rep
 	</form>
 	<?php endif; ?>
 
+	<details>
+		<summary><?php esc_html_e( 'Review history by post', 'open-accessibility' ); ?></summary>
+		<ul>
+		<?php foreach ( Open_Accessibility_Scanner::all_scanned_ids() as $review_post ) :
+			if ( ! metadata_exists( 'post', $review_post, Open_Accessibility_Review::META ) ) { continue; }
+			?>
+			<li><a href="<?php echo esc_url( Open_Accessibility_Review::url( $review_post ) ); ?>"><?php echo esc_html( get_the_title( $review_post ) . ' #' . $review_post ); ?></a></li>
+		<?php endforeach; ?>
+		</ul>
+	</details>
 	<?php /* Progress. aria-live so the change is announced rather than only shown. */ ?>
 	<div class="oa-report__progress" id="oa-report-progress" role="status" aria-live="polite" data-running="<?php echo $scanning ? 'true' : 'false'; ?>">
 		<?php if ( $scanning ) : ?>
@@ -218,6 +228,7 @@ $page_count = $total_rows > 0 ? (int) ceil( $total_rows / Open_Accessibility_Rep
 							</details>
 						</td>
 						<td>
+							<a class="button button-small" href="<?php echo esc_url( Open_Accessibility_Review::url( $row['post_id'] ) ); ?>"><?php esc_html_e( 'Review', 'open-accessibility' ); ?></a>
 							<button
 								type="button"
 								class="button button-small oa-report__rescan"

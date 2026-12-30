@@ -45,6 +45,8 @@ wp_clear_scheduled_hook( 'open_accessibility_retry_digest' );
 delete_option( 'open_accessibility_recipients' );
 delete_option( 'open_accessibility_digest_delivery' );
 
+delete_post_meta_by_key( '_oa_review_events' );
+
 // Delete all plugin options
 delete_option( 'open_accessibility_scope' );
 delete_option( 'open_accessibility_mode' );
