@@ -23,11 +23,10 @@ if (!defined('ABSPATH')) {
 		</div>
 	</div>
 
-	<div class="open-accessibility-admin-description">
-		<p>
-			<?php esc_html_e('Configure the Open Accessibility widget to improve the accessibility of your website. This plugin helps you comply with accessibility standards and regulations like WCAG 2.1 and ADA.', 'open-accessibility'); ?>
-		</p>
-	</div>
+	<?php if ( isset( $_GET['oa_setup_saved'] ) ) : ?>
+		<div class="notice notice-success"><p><?php esc_html_e( 'Setup saved.', 'open-accessibility' ); ?></p></div>
+	<?php endif; ?>
+	<p><a class="button" href="<?php echo esc_url( admin_url( 'admin.php?page=open-accessibility-setup' ) ); ?>"><?php esc_html_e( 'Quick setup', 'open-accessibility' ); ?></a></p>
 
 	<div class="open-accessibility-admin-nav">
 		<nav class="nav-tab-wrapper">

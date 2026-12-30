@@ -208,6 +208,54 @@ class Open_Accessibility_Admin {
 			'dashicons-universal-access',
 			100
 		);
+
+		add_submenu_page(
+			'open-accessibility-settings',
+			__( 'Quick setup', 'open-accessibility' ),
+			__( 'Quick setup', 'open-accessibility' ),
+			'manage_options',
+			'open-accessibility-setup',
+			array( $this, 'display_setup' )
+		);
+	}
+
+	public function display_setup() {
+		include OPEN_ACCESSIBILITY_PLUGIN_DIR . 'admin/partials/setup.php';
+	}
+
+	/** Save only the two choices shown in setup. Skipping is a plain link. */
+	public function save_setup() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'You cannot change these settings.', 'open-accessibility' ), '', array( 'response' => 403 ) );
+		}
+		check_admin_referer( 'open_accessibility_setup' );
+
+		$mode  = isset( $_POST['open_accessibility_mode'] ) ? wp_unslash( $_POST['open_accessibility_mode'] ) : '';
+		$scope = isset( $_POST['open_accessibility_scope'] ) ? wp_unslash( $_POST['open_accessibility_scope'] ) : null;
+		if ( ! is_string( $mode ) || ! isset( Open_Accessibility_Utils::modes()[ $mode ] ) || ! is_array( $scope ) ) {
+			wp_die( esc_html__( 'Please choose a mode and review the scan settings.', 'open-accessibility' ) );
+		}
+
+		$page = self::apply_setup( $mode, $scope, ! empty( $_POST['oa_first_scan'] ) );
+		wp_safe_redirect( admin_url( 'admin.php?page=' . $page ) );
+		exit;
+	}
+
+	/** Return the destination after applying the validated form. */
+	public static function apply_setup( $mode, $scope, $scan ) {
+		update_option( 'open_accessibility_mode', Open_Accessibility_Utils::sanitize_mode( $mode ) );
+		$selected = self::sanitize_scope( $scope );
+		if ( get_option( 'open_accessibility_scope', array( 'post', 'page' ) ) !== $selected ) {
+			update_option( 'open_accessibility_scope', $selected );
+		}
+
+		if ( $scan && Open_Accessibility_Utils::audits_enabled() ) {
+			if ( Open_Accessibility_Scanner::get_post_types() ) {
+				Open_Accessibility_Report::start_scan( false, true );
+			}
+			return Open_Accessibility_Report::PAGE_SLUG;
+		}
+		return 'open-accessibility-settings&oa_setup_saved=1';
 	}
 
 	/**
