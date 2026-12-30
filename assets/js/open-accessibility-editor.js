@@ -76,6 +76,7 @@
 			rule: rule,
 			block: block,
 			message: meta.message || rule,
+			guide: meta.guide,
 			wcag: meta.wcag || '',
 			severity: meta.severity || 'warning'
 		};
@@ -406,6 +407,25 @@
 		);
 	}
 
+	function guideDetails( guide ) {
+		if ( ! guide ) {
+			return null;
+		}
+
+		return el(
+			'details',
+			{ className: 'open-accessibility-guide' },
+			el( 'summary', null, __( 'How to fix this', 'open-accessibility' ) ),
+			el( 'p', null, guide.why ),
+			el( 'dl', null,
+				el( 'dt', null, __( 'Before', 'open-accessibility' ) ),
+				el( 'dd', null, guide.before ),
+				el( 'dt', null, __( 'After', 'open-accessibility' ) ),
+				el( 'dd', null, guide.after )
+			)
+		);
+	}
+
 	/**
 	 * The results view: a summary, the findings, and what was not checked.
 	 *
@@ -422,7 +442,7 @@
 		children.push(
 			el(
 				'p',
-				{ key: 'summary', className: 'open-accessibility-audit-summary' },
+				{ key: 'summary', role: 'status', 'aria-atomic': true, className: 'open-accessibility-audit-summary' },
 				findings.length
 					? sprintf(
 							/* translators: 1: total issues, 2: number of errors */
@@ -443,7 +463,7 @@
 						return el(
 							'li',
 							{
-								key: item.rule + '-' + index,
+								key: item.block + '-' + item.rule + '-' + index,
 								className: 'open-accessibility-audit-item is-' + item.severity
 							},
 							el( 'span', { className: 'open-accessibility-audit-message' }, item.message ),
@@ -458,6 +478,7 @@
 										)
 								  )
 								: null,
+							guideDetails( item.guide ),
 							showBlockButton( item, index )
 						);
 					} )

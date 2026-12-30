@@ -77,3 +77,18 @@
     padding-left: 18px;
     list-style: disc;
 }
+
+.open-accessibility-guide summary {
+    cursor: pointer;
+    margin-top: 6px;
+    text-decoration: underline;
+}
+
+.open-accessibility-guide dt {
+    font-weight: 600;
+}
+
+.open-accessibility-guide dd {
+    margin-inline-start: 0;
+    overflow-wrap: anywhere;
+}
