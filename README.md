@@ -58,6 +58,35 @@ It checks a defined set of rules and reports what it finds. Automated checks can
 
 No widget can make a site accessible on its own. Use this plugin as one input alongside manual testing and, where the stakes justify it, a human audit.
 
+## Reporting and automation
+
+In **Accessibility → Report**, start a scan to set a baseline. The last 12 completed scans show new, resolved and recurring issues. The comparison matches the rule, block path and occurrence within a post. Identical issues in the same path are compared by count. Coverage changes are separate, so removing a post does not count as fixing it.
+
+* **Schedule scans** for Mondays or the first of each month at a chosen hour in site time. WP-Cron needs site traffic or a system cron job to run due events.
+* **Email summaries** are off by default. Add up to 20 addresses for separate messages about new or resolved findings. Only aggregate counts and the admin report link are sent. A failed address is retried once.
+* **Review** assigns an editor by username and records dated decisions. Accepted exceptions still count. After changing content, rescan and review it again. A verified fix requires a scan that no longer reports the finding.
+* **Download CSV** or **Preview and save PDF**. For tagged output, use Chrome’s Save as PDF destination with headers and footers disabled. Check for draft and private titles before sharing.
+
+### WP-CLI
+
+```sh
+wp open-accessibility scan --force --format=json
+wp open-accessibility report --post-type=page --severity=error --fail-on-findings
+wp --url=https://example.org/shop/ open-accessibility scan --format=table
+```
+
+The scan covers the configured site scope. Use `--force` to bypass cached results. The report command reads saved results. Both commands default to a table and support `--format=json`, `--post-type=<slug>`, `--severity=error|warning|review` and `--fail-on-findings`. Filters affect displayed findings and the failure threshold only. On multisite, select one site with `--url`. Each site has independent options, scans and history.
+
+JSON includes the site URL, blog ID, status, exit code, number scanned, matching findings and failed post IDs. Treat output as private. Without an explicit WordPress user the command runs with site-level access. An explicit user needs administrator and post editing permissions.
+
+| Exit | Meaning |
+| --- | --- |
+| 0 | Complete |
+| 1 | Invalid options, disabled audits or unavailable scope or access |
+| 2 | Matching findings with `--fail-on-findings` |
+| 3 | Another job owns the scanner. Try again later. |
+| 4 | Incomplete results. Inspect failed IDs and run a full scan. Partial scans do not replace the comparison baseline. |
+
 ## Installation
 
 1. Upload the `open-accessibility` folder to the `/wp-content/plugins/` directory

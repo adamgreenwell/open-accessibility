@@ -65,3 +65,8 @@ function run_open_accessibility() {
 }
 
 run_open_accessibility();
+
+if ( defined( 'WP_CLI' ) && WP_CLI ) {
+	require_once OPEN_ACCESSIBILITY_PLUGIN_DIR . 'includes/class-open-accessibility-cli.php';
+	WP_CLI::add_command( 'open-accessibility', 'Open_Accessibility_CLI' );
+}
