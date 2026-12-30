@@ -620,9 +620,61 @@
 		return;
 	}
 
+	var PrePublish = ( wp.editor && wp.editor.PluginPrePublishPanel )
+		|| ( wp.editPost && wp.editPost.PluginPrePublishPanel );
+	var PostStatus = ( wp.editor && wp.editor.PluginPostStatusInfo )
+		|| ( wp.editPost && wp.editPost.PluginPostStatusInfo );
+
+	function reviewFindings() {
+		var editor = wp.data.dispatch( 'core/editor' );
+		var post = wp.data.dispatch( 'core/edit-post' );
+		var publish = editor && editor.closePublishSidebar ? editor : post;
+		if ( publish && publish.closePublishSidebar ) {
+			publish.closePublishSidebar();
+		}
+		if ( post && post.openGeneralSidebar ) {
+			post.openGeneralSidebar( 'open-accessibility-audit/open-accessibility-audit' );
+			window.requestAnimationFrame( function () {
+				var first = document.querySelector( '.open-accessibility-audit-list summary' );
+				if ( first ) {
+					first.focus();
+				}
+			} );
+		}
+	}
+
+	// Published posts normally bypass the pre-publish checklist. Use the
+	// document status area for updates without locking saves or autosaves.
+	function PublishReminder() {
+		var blocks = useBlocks();
+		var published = wp.data.useSelect( function ( select ) {
+			var editor = select( 'core/editor' );
+			return editor && editor.isCurrentPostPublished && editor.isCurrentPostPublished();
+		}, [] );
+		var slot = published ? PostStatus : PrePublish;
+		var count = auditBlocks( blocks ).findings.length;
+		if ( ! slot || ! count ) {
+			return null;
+		}
+		return el(
+			slot,
+			published ? {} : { title: __( 'Accessibility', 'open-accessibility' ), initialOpen: true },
+			el( 'div', { className: 'open-accessibility-publish' },
+				el( 'p', { role: 'status' }, sprintf(
+					/* translators: %d: number of accessibility findings */
+					_n( '%d accessibility issue to review.', '%d accessibility issues to review.', count, 'open-accessibility' ),
+					count
+				) ),
+				el( 'button', { type: 'button', className: 'button', onClick: reviewFindings },
+					__( 'Review accessibility issues', 'open-accessibility' )
+				)
+			)
+		);
+	}
+
 	wp.plugins.registerPlugin( 'open-accessibility-audit', {
 		render: function () {
-			return el(
+			var sidebar = el(
 				Sidebar,
 				{
 					name: 'open-accessibility-audit',
@@ -632,6 +684,10 @@
 				},
 				el( AuditContainer )
 			);
+			if ( ! canUseHooks || ! wp.data.useSelect || ! PrePublish || ! wp.element.Fragment ) {
+				return sidebar;
+			}
+			return el( wp.element.Fragment, null, sidebar, el( PublishReminder ) );
 		}
 	} );
 } )( window.wp );

@@ -5,7 +5,7 @@ import { runInNewContext } from 'node:vm';
 
 const source = readFileSync( new URL( '../../assets/js/open-accessibility-editor.js', import.meta.url ), 'utf8' );
 
-function mount( selectable = true ) {
+function mount( selectable = true, status = null ) {
 	const empty = clientId => ( { clientId, name: 'core/heading', attributes: { content: '' } } );
 	let blocks = [ empty( 'first' ), { clientId: 'group', name: 'core/group', innerBlocks: [ empty( 'nested' ) ] } ];
 	let render, refresh, notify, snapshot;
@@ -29,12 +29,25 @@ function mount( selectable = true ) {
 			useEffect: effect => effect()
 		}
 	};
+	if ( status ) {
+		wp.element.Fragment = 'fragment';
+		wp.editor.PluginPrePublishPanel = 'checklist';
+		wp.editor.PluginPostStatusInfo = 'status';
+		wp.data.useSelect = select => select( () => ( { isCurrentPostPublished: () => status === 'published' } ) );
+		if ( status === 'clean' ) {
+			blocks = [];
+		}
+	}
 	runInNewContext( source, {
 		window: { wp },
 		setTimeout: fn => { refresh = fn; return 1; },
 		clearTimeout: () => {}
 	} );
-	const container = render().children[0];
+	const root = render();
+	if ( status ) {
+		return root.children[1].type();
+	}
+	const container = root.children[0];
 	const view = container.type();
 	function buttons() {
 		const panel = view.type( { blocks: snapshot } );
@@ -73,4 +86,13 @@ test( 'deleted targets are safe during debounce and nested findings refresh', ()
 
 test( 'selection controls are omitted without editor selection support', () => {
 	assert.equal( mount( false ).buttons().length, 0 );
+} );
+
+test( 'drafts use the checklist and published updates use the status area', () => {
+	const draft = mount( true, 'draft' );
+	assert.equal( draft.type, 'checklist' );
+	assert.equal( draft.props.initialOpen, true );
+	assert.equal( draft.children[0].children[1].props.type, 'button' );
+	assert.equal( mount( true, 'published' ).type, 'status' );
+	assert.equal( mount( true, 'clean' ), null );
 } );
