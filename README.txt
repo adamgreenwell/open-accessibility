@@ -3,7 +3,7 @@ Contributors: adamgreenwell
 Tags: accessibility, wcag, ada, disability, readable
 Requires at least: 5.2
 Tested up to: 7.2
-Stable tag: 1.5.0
+Stable tag: 1.6.0
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -254,6 +254,13 @@ Frontend selector diagnostics are browser-side diagnostics. Use `window.OpenAcce
 
 == Changelog ==
 
+= 1.6.0 =
+* Choose the widget, audits, or both in Quick setup. Keep existing preferences and optionally start a first scan.
+* Jump to the affected block with Show me and see before-and-after examples for all seven editor checks.
+* Review findings before publishing and when updating a post without blocking saves or autosaves.
+* Select public content types for the report, including WooCommerce product descriptions written in blocks. Classic HTML, custom fields and checkout screens are outside the scan.
+* Refresh findings after nested block edits and exclude deselected content types from reports.
+
 = 1.5.0 =
 * Add five accessibility profiles: Seizure Safe, Vision Impaired, ADHD Friendly, Blind, and Epilepsy Safe
 * Add a Cursor Size control (normal, large, extra large)
@@ -384,6 +391,9 @@ Frontend selector diagnostics are browser-side diagnostics. Use `window.OpenAcce
 * Initial release
 
 == Upgrade Notice ==
+
+= 1.6.0 =
+Adds guided fixes, optional publishing reminders, selectable report content and quick setup. Existing settings are preserved.
 
 = 1.5.0 =
 Adds accessibility profiles, cursor and saturation controls, accessibility checks in the block editor, and a site-wide content report. The statement generator now cites your chosen WCAG version and conformance level, and can cite real findings from the report. Also fixes the report screen, which returned a 404 when opened.
