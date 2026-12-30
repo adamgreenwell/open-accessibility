@@ -148,6 +148,7 @@ class Open_Accessibility {
 		$this->loader->add_action( 'admin_init', $plugin_admin, 'register_settings' );
 		$this->loader->add_action( 'enqueue_block_editor_assets', $plugin_admin, 'enqueue_block_editor_assets' );
 
+		$this->loader->add_action( 'admin_post_open_accessibility_setup', $plugin_admin, 'save_setup' );
 		Open_Accessibility_Report::init();
 
 		// The statement page's URL is stored in the options, so it has to be

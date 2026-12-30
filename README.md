@@ -10,7 +10,7 @@ It does two things.
 
 **A widget** your visitors can use: contrast modes, text and spacing adjustments, readable fonts, a reading guide and mask, cursor sizing, link highlighting and saturation control, plus five one-click profiles for common needs.
 
-**An audit** for you: accessibility checks inside the block editor as you write, and a site-wide report that scans every post and page and lists what it found, worst first.
+**An audit** for you: accessibility checks inside the block editor as you write, and a site-wide report that scans selected content types and lists what it found, worst first.
 
 The plugin adds a customizable accessibility widget to your website that gives users control over how they experience your content, with features like:
 
@@ -36,7 +36,7 @@ The plugin adds a customizable accessibility widget to your website that gives u
 * **Visual Accommodations**: Grayscale mode, hide images, and pause animations
 * **Accessibility Profiles**: Five presets — Seizure Safe, Vision Impaired, ADHD Friendly, Blind, and Epilepsy Safe — each switching on a tested combination of controls
 * **Editor Audit**: Flags alt text, heading, link, button and table problems in the block editor while you write
-* **Site Report**: Scans every post and page in batches and lists the posts with findings, worst first, with a WCAG criterion for each
+* **Site Report**: Scans selected content types in batches and lists the posts with findings, worst first, with a WCAG criterion for each
 * **Accessibility Statement**: Generates a statement that cites your chosen WCAG version and conformance level, including "not assessed"
 * **User Preferences**: Settings are saved between visits
 * **Fully Customizable**: Admins can control appearance, position, and enabled features
@@ -62,7 +62,10 @@ No widget can make a site accessible on its own. Use this plugin as one input al
 
 1. Upload the `open-accessibility` folder to the `/wp-content/plugins/` directory
 2. Activate the plugin through the 'Plugins' menu in WordPress
-3. Go to the 'Accessibility' menu in your admin panel to configure settings
+3. Open **Accessibility → Quick setup**. Choose visitor tools, audits, or both. Select the content types to check and optionally start a scan.
+4. Save or skip setup. You can reopen it later without resetting individual preferences.
+
+**Audits only** removes visitor tools, including the skip link. **Widget only** turns off the editor audit and site report. To change these choices later, open **Accessibility → General**.
 
 ## Frequently Asked Questions
 
@@ -201,9 +204,9 @@ These sit alongside the existing text size, spacing, readable font, reading guid
 
 Two places, one set of rules.
 
-**In the editor.** While you write, a panel in the block editor flags problems in the post you are working on. It reads block data, so findings update as you type without a round trip.
+**In the editor.** While you write, a panel in the block editor flags problems in the post you are working on. Choose **How to fix this** for examples or **Show me** to select the block. Findings update as you edit. The publishing checklist and the status area for published posts offer a review without blocking saves.
 
-**Site-wide.** **Accessibility → Report** scans every post and page in batches and lists the posts with findings, worst first, with a WCAG criterion for each. You can rescan a single post, and a scan left running finishes in the background if you close the tab.
+**Site-wide.** **Accessibility → Report** scans posts and pages by default and lists the posts with findings, worst first, with a WCAG criterion for each. You can opt in to other public types, including product descriptions written in blocks. Classic HTML and custom fields are outside these checks. You can rescan a single post, and a scan left running finishes in the background if you close the tab.
 
 ### What the checks look for
 

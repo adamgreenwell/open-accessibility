@@ -199,15 +199,16 @@ class Open_Accessibility_Report {
 	public static function ajax_start_scan() {
 		self::verify_request();
 
-		$progress = Open_Accessibility_Scanner::get_progress();
-
-		// Resume rather than restart: a scan already in flight is the one the
-		// user is asking about, and starting over would discard its progress.
-		if ( ! empty( $progress['running'] ) ) {
-			wp_send_json_success( self::scan_state( $progress ) );
-		}
-
 		$force = isset( $_POST['force'] ) && 'true' === sanitize_text_field( wp_unslash( $_POST['force'] ) );
+		wp_send_json_success( self::scan_state( self::start_scan( $force ) ) );
+	}
+
+	/** Both setup and the report start one batch and resume any existing scan. */
+	public static function start_scan( $force = false, $background = false ) {
+		$progress = Open_Accessibility_Scanner::get_progress();
+		if ( ! empty( $progress['running'] ) ) {
+			return $progress;
+		}
 
 		$progress = array(
 			'cursor'     => 0,
@@ -229,10 +230,15 @@ class Open_Accessibility_Report {
 		// already done, and queueing an event for it would run a batch that
 		// finds nothing and then clear the progress it just reported.
 		if ( ! empty( $progress['running'] ) ) {
+			// Setup redirects before any browser poll can take ownership.
+			if ( $background ) {
+				$progress['background'] = true;
+				Open_Accessibility_Scanner::set_progress( $progress );
+			}
 			Open_Accessibility_Scanner::schedule_next_batch( (int) $progress['cursor'] );
 		}
 
-		wp_send_json_success( self::scan_state( $progress ) );
+		return $progress;
 	}
 
 	/**
