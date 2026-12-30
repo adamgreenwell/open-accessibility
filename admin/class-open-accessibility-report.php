@@ -154,6 +154,12 @@ class Open_Accessibility_Report {
 			wp_die( esc_html__( 'You do not have permission to view this report.', 'open-accessibility' ) );
 		}
 
+		$review_id = absint( $_GET['oa_review'] ?? 0 );
+		if ( $review_id ) {
+			require __DIR__ . '/partials/review.php';
+			return;
+		}
+
 		$progress = Open_Accessibility_Scanner::get_progress();
 		$totals   = Open_Accessibility_Scanner::get_totals();
 		$page     = isset( $_GET['paged'] ) ? max( 1, (int) $_GET['paged'] ) : 1;

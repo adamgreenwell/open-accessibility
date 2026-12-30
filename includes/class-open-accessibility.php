@@ -156,6 +156,8 @@ class Open_Accessibility {
 
 		$this->loader->add_action( 'admin_post_open_accessibility_setup', $plugin_admin, 'save_setup' );
 		Open_Accessibility_Report::init();
+		require_once OPEN_ACCESSIBILITY_PLUGIN_DIR . 'admin/class-open-accessibility-review.php';
+		add_action( 'admin_post_open_accessibility_review', array( 'Open_Accessibility_Review', 'save' ) );
 		add_action( 'admin_post_open_accessibility_export', array( 'Open_Accessibility_Export', 'download' ) );
 
 		// The statement page's URL is stored in the options, so it has to be
