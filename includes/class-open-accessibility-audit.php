@@ -712,11 +712,49 @@ class Open_Accessibility_Audit {
 	 * @return   array    Rule id => message, wcag, severity.
 	 */
 	public static function rule_definitions() {
+		$guides = array(
+			self::RULE_IMAGE_MISSING_ALT => array(
+				'why'    => __( 'People who cannot see the image need its purpose in words. Describe the useful detail in Alternative text, or mark a purely decorative image as decorative.', 'open-accessibility' ),
+				'before' => __( 'A map with no text alternative', 'open-accessibility' ),
+				'after'  => __( 'The accessible entrance is on Oak Street beside the bus stop.', 'open-accessibility' ),
+			),
+			self::RULE_IMAGE_UNHELPFUL_ALT => array(
+				'why'    => __( 'A filename tells screen reader users little. Replace it with the information the image adds to this page.', 'open-accessibility' ),
+				'before' => __( 'IMG_0123.jpg', 'open-accessibility' ),
+				'after'  => __( 'A ramp leads from the car park to the front door.', 'open-accessibility' ),
+			),
+			self::RULE_HEADING_SKIPPED => array(
+				'why'    => __( 'People who navigate by headings use levels to understand the outline. Choose the next level for a subsection.', 'open-accessibility' ),
+				'before' => __( 'H2 Travel, then H4 Bus routes', 'open-accessibility' ),
+				'after'  => __( 'H2 Travel, then H3 Bus routes', 'open-accessibility' ),
+			),
+			self::RULE_HEADING_EMPTY => array(
+				'why'    => __( 'An empty heading leaves a gap in a screen reader’s heading list. Name the section or remove the unused heading.', 'open-accessibility' ),
+				'before' => __( 'Empty heading above the schedule', 'open-accessibility' ),
+				'after'  => __( 'Weekend opening hours', 'open-accessibility' ),
+			),
+			self::RULE_LINK_UNHELPFUL => array(
+				'why'    => __( 'People browsing a list of links may miss the surrounding sentence. Name the destination in the link text.', 'open-accessibility' ),
+				'before' => __( 'Read more', 'open-accessibility' ),
+				'after'  => __( 'Read the return policy', 'open-accessibility' ),
+			),
+			self::RULE_BUTTON_NO_LABEL => array(
+				'why'    => __( 'People using voice control need a name to say. Add visible text that describes the action.', 'open-accessibility' ),
+				'before' => __( 'An unlabeled arrow button', 'open-accessibility' ),
+				'after'  => __( 'Go to checkout', 'open-accessibility' ),
+			),
+			self::RULE_TABLE_NO_HEADERS => array(
+				'why'    => __( 'Screen reader users need headers to make sense of each value. For a data table, enable the header section and label each column.', 'open-accessibility' ),
+				'before' => __( 'A row with Monday and 9 am', 'open-accessibility' ),
+				'after'  => __( 'Day and Opening time as headers above Monday and 9 am', 'open-accessibility' ),
+			),
+		);
 		$definitions = array();
 
 		foreach ( self::$messages as $rule => $message ) {
 			$definitions[ $rule ] = array(
 				'message'  => $message,
+				'guide'    => $guides[ $rule ],
 				'wcag'     => self::$criteria[ $rule ],
 				'severity' => self::$severity[ $rule ],
 			);

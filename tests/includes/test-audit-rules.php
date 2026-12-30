@@ -16,6 +16,15 @@
  */
 class Test_Audit_Rules extends OA_TestCase {
 
+	public function test_every_editor_rule_has_a_complete_guide() {
+		foreach ( Open_Accessibility_Audit::rule_definitions() as $id => $rule ) {
+			foreach ( array( 'why', 'before', 'after' ) as $field ) {
+				$this->assertNotEmpty( $rule['guide'][ $field ], $id );
+			}
+			$this->assertNotSame( $rule['guide']['before'], $rule['guide']['after'] );
+		}
+	}
+
 	/**
 	 * Scan serialised block content.
 	 *
