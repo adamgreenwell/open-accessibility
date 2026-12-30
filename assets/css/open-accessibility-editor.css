@@ -48,6 +48,10 @@
     display: block;
 }
 
+.open-accessibility-audit-item .open-accessibility-show-block {
+    margin-top: 6px;
+}
+
 .open-accessibility-audit-wcag {
     display: block;
     margin-top: 4px;

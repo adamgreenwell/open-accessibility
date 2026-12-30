@@ -30,7 +30,7 @@
       "@test:js"
     ],
     "test:php": "phpunit --group default,ajax",
-    "test:js": "node tests/js/report-poll.test.mjs",
+    "test:js": "node --test tests/js/*.test.mjs",
     "test:setup": "bash tests/install-wp-tests.sh"
   },
   "config": {
