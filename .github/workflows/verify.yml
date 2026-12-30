@@ -1,0 +1,51 @@
+name: Verify Open Accessibility 1.5.0
+on:
+  push:
+    branches: [ci/verify-1.5.0]
+permissions:
+  contents: read
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      db:
+        image: mariadb:11.4
+        env:
+          MARIADB_RANDOM_ROOT_PASSWORD: 'yes'
+          MARIADB_DATABASE: wordpress_test
+          MARIADB_USER: wp_test
+          MARIADB_PASSWORD: wp_test_pw
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s --health-timeout=5s --health-retries=20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 54fd569b85267c5d724c16c709fa270880bb0304
+          persist-credentials: false
+      - name: Verify release commit and metadata
+        run: |
+          git rev-parse HEAD
+          test "$(git rev-parse HEAD)" = 54fd569b85267c5d724c16c709fa270880bb0304
+          grep -Fx 'Stable tag: 1.5.0' README.txt
+          grep -Fx 'Tested up to: 7.2' README.txt
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mysqli, mbstring, dom
+          coverage: none
+          tools: composer
+      - name: Install test dependencies
+        run: |
+          if ! command -v svn; then sudo apt-get update && sudo apt-get install -y subversion; fi
+          composer install --no-interaction --prefer-dist
+      - name: Install WordPress 7.2 with Ipsum
+        run: |
+          bash tests/install-wp-tests.sh wordpress_test wp_test wp_test_pw 127.0.0.1:3306 7.2 true
+          test -f /tmp/wordpress/wp-content/themes/ipsum/style.css
+          sed -i "s/'default'/'ipsum'/" /tmp/wordpress-tests-lib/wp-tests-config.php
+      - name: PHP and JavaScript tests including AJAX
+        run: composer test
