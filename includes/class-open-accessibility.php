@@ -34,6 +34,7 @@ class Open_Accessibility {
 		$this->load_dependencies();
 		Open_Accessibility_DB::init();
 		Open_Accessibility_Scanner::init();
+		Open_Accessibility_Schedule::init();
 		$this->set_locale();
 		$this->define_admin_hooks();
 		$this->define_public_hooks();
@@ -90,6 +91,7 @@ class Open_Accessibility {
 		 */
 		require_once OPEN_ACCESSIBILITY_PLUGIN_DIR . 'includes/class-open-accessibility-scanner.php';
 		require_once OPEN_ACCESSIBILITY_PLUGIN_DIR . 'includes/class-open-accessibility-history.php';
+		require_once OPEN_ACCESSIBILITY_PLUGIN_DIR . 'includes/class-open-accessibility-schedule.php';
 
 		/**
 		 * Accessibility statement generation.

@@ -51,6 +51,8 @@ function open_accessibility_activate() {
 	Open_Accessibility_DB::create_tables();
 }
 register_activation_hook(__FILE__, 'open_accessibility_activate');
+register_activation_hook( __FILE__, array( 'Open_Accessibility_Schedule', 'refresh' ) );
+register_deactivation_hook( __FILE__, array( 'Open_Accessibility_Schedule', 'deactivate' ) );
 
 /**
  * Begins execution of the plugin.
