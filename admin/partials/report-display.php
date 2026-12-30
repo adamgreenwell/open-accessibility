@@ -44,6 +44,16 @@ $page_count = $total_rows > 0 ? (int) ceil( $total_rows / Open_Accessibility_Rep
 		<?php esc_html_e( 'Checks saved blocks in your selected content types. Classic HTML, custom fields and rendered templates are outside these checks.', 'open-accessibility' ); ?>
 	</p>
 
+	<?php if ( ! $scanning && $totals['posts_scanned'] ) : ?>
+	<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+		<input type="hidden" name="action" value="open_accessibility_export">
+		<?php wp_nonce_field( Open_Accessibility_Export::ACTION ); ?>
+		<p><?php esc_html_e( 'Exports can include draft and private titles you can edit. Review before sharing.', 'open-accessibility' ); ?></p>
+		<button class="button" name="format" value="pdf"><?php esc_html_e( 'Preview and save PDF', 'open-accessibility' ); ?></button>
+		<button class="button" name="format" value="csv"><?php esc_html_e( 'Download CSV', 'open-accessibility' ); ?></button>
+	</form>
+	<?php endif; ?>
+
 	<?php /* Progress. aria-live so the change is announced rather than only shown. */ ?>
 	<div class="oa-report__progress" id="oa-report-progress" role="status" aria-live="polite" data-running="<?php echo $scanning ? 'true' : 'false'; ?>">
 		<?php if ( $scanning ) : ?>
