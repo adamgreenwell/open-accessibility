@@ -19,7 +19,7 @@
  * - The report is read with a bounded query and never filtered on a
  *   leading-wildcard meta_value comparison, which cannot use an index.
  *
- * The class takes no interest in request context: no $_POST, no current user, no
+ * Batch processing does not require a signed-in user, form submissions or
  * AJAX. It runs from cron, from the admin, and from tests alike.
  *
  * Known gaps, stated rather than silently missed: parse_blocks() understands
@@ -89,7 +89,16 @@ class Open_Accessibility_Scanner {
 		 * @since 1.4.2
 		 * @param string[] $post_types Post type names.
 		 */
-		return apply_filters( 'open_accessibility_report_post_types', array( 'post', 'page' ) );
+		$selected = get_option( 'open_accessibility_scope', array( 'post', 'page' ) );
+		$public   = get_post_types( array( 'public' => true ) );
+		$selected = array_values( array_intersect( array_filter( (array) $selected, 'is_string' ), $public ) );
+		$types    = apply_filters( 'open_accessibility_report_post_types', $selected );
+
+		// Filters may extend the selection, but a removed plugin must not leave
+		// an unknown type in the report or duplicate the progress count.
+		return array_values( array_unique( array_filter( (array) $types, static function ( $type ) {
+			return is_string( $type ) && post_type_exists( $type );
+		} ) ) );
 	}
 
 	/**
@@ -476,6 +485,15 @@ class Open_Accessibility_Scanner {
 			}
 		} while ( count( $batch ) === 200 );
 
+		// Cron scans the configured scope. An authenticated viewer only sees
+		// findings for posts they can edit, including private custom content.
+		if ( is_user_logged_in() ) {
+			_prime_post_caches( $ids, false, false );
+			$ids = array_values( array_filter( $ids, static function ( $id ) {
+				return current_user_can( 'edit_post', $id );
+			} ) );
+		}
+
 		return $ids;
 	}
 
@@ -655,16 +673,22 @@ class Open_Accessibility_Scanner {
 	 * @since    1.4.2
 	 */
 	public static function init() {
+		add_action( 'update_option_open_accessibility_scope', array( __CLASS__, 'reset_scan' ), 10, 0 );
+		add_action( 'add_option_open_accessibility_scope', array( __CLASS__, 'reset_scan' ), 10, 0 );
 		add_action( 'update_option_open_accessibility_mode', array( __CLASS__, 'stop_if_disabled' ), 10, 0 );
 		add_action( 'add_option_open_accessibility_mode', array( __CLASS__, 'stop_if_disabled' ), 10, 0 );
 		add_action( 'open_accessibility_scan_batch', array( __CLASS__, 'run_scheduled_batch' ) );
 		add_action( 'save_post', array( __CLASS__, 'invalidate_on_save' ), 10, 1 );
 	}
 
+	public static function reset_scan() {
+		self::clear_scheduled_batches();
+		self::clear_progress();
+	}
+
 	public static function stop_if_disabled() {
 		if ( ! Open_Accessibility_Utils::audits_enabled() ) {
-			self::clear_scheduled_batches();
-			self::clear_progress();
+			self::reset_scan();
 		}
 	}
 

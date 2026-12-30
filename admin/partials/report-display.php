@@ -25,6 +25,12 @@ $page_count = $total_rows > 0 ? (int) ceil( $total_rows / Open_Accessibility_Rep
 <div class="wrap oa-report">
 	<h1><?php esc_html_e( 'Accessibility Report', 'open-accessibility' ); ?></h1>
 
+	<?php if ( ! Open_Accessibility_Scanner::get_post_types() ) : ?>
+		<p><?php esc_html_e( 'No content types are available. Check Report content in General settings.', 'open-accessibility' ); ?></p>
+		</div>
+		<?php return; ?>
+	<?php endif; ?>
+
 	<?php if ( isset( $_GET['oa_scanned'] ) ) : ?>
 		<div class="notice notice-success is-dismissible">
 			<p><?php esc_html_e( 'Scan complete.', 'open-accessibility' ); ?></p>
@@ -32,7 +38,7 @@ $page_count = $total_rows > 0 ? (int) ceil( $total_rows / Open_Accessibility_Rep
 	<?php endif; ?>
 
 	<p class="oa-report__intro">
-		<?php esc_html_e( 'Checks the saved content of your posts, pages and other public post types against a fixed set of rules. It reads what is stored, so it reports what a visitor would be served.', 'open-accessibility' ); ?>
+		<?php esc_html_e( 'Checks saved blocks in your selected content types. Classic HTML, custom fields and rendered templates are outside these checks.', 'open-accessibility' ); ?>
 	</p>
 
 	<?php /* Progress. aria-live so the change is announced rather than only shown. */ ?>

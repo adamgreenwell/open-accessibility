@@ -307,6 +307,17 @@ class Open_Accessibility_Admin {
 			array( 'label_for' => 'open_accessibility_mode' )
 		);
 
+		register_setting( 'open_accessibility_options_group', 'open_accessibility_scope', array(
+			'sanitize_callback' => array( __CLASS__, 'sanitize_scope' ),
+		) );
+		add_settings_field(
+			'open_accessibility_scope',
+			__( 'Report content', 'open-accessibility' ),
+			array( __CLASS__, 'scope_field' ),
+			'open-accessibility-settings',
+			'open_accessibility_general'
+		);
+
 		// General Settings fields
 		add_settings_field(
 			'disable_widget',
@@ -784,6 +795,37 @@ class Open_Accessibility_Admin {
 		$value = isset($options[$id]) ? $options[$id] : (isset($args['default']) ? $args['default'] : '#000000');
 
 		echo '<input type="text" id="' . esc_attr($id) . '" name="open_accessibility_options[' . esc_attr($id) . ']" value="' . esc_attr($value) . '" class="color-picker">';
+	}
+
+	/** Only offer editable public content, excluding media attachments. */
+	public static function scope_choices() {
+		$types = get_post_types( array( 'public' => true ), 'objects' );
+		unset( $types['attachment'] );
+		return array_filter( $types, static function ( $type ) {
+			return current_user_can( $type->cap->edit_posts );
+		} );
+	}
+
+	public static function sanitize_scope( $input ) {
+		$current = (array) get_option( 'open_accessibility_scope', array( 'post', 'page' ) );
+		$allowed = array_keys( self::scope_choices() );
+		// Keep selections an administrator cannot change, including temporarily
+		// unregistered types. The scanner skips those until registered again.
+		$keep = array_diff( $current, $allowed );
+		$chosen = array_intersect( $allowed, array_filter( (array) $input, 'is_string' ) );
+		return array_values( array_merge( $keep, $chosen ) );
+	}
+
+	public static function scope_field() {
+		$current = (array) get_option( 'open_accessibility_scope', array( 'post', 'page' ) );
+		echo '<fieldset><legend class="screen-reader-text">' . esc_html__( 'Report content', 'open-accessibility' ) . '</legend>';
+		echo '<input type="hidden" name="open_accessibility_scope[]" value="">';
+		foreach ( self::scope_choices() as $name => $type ) {
+			printf( '<label><input type="checkbox" name="open_accessibility_scope[]" value="%s" %s> %s</label><br>',
+				esc_attr( $name ), checked( in_array( $name, $current, true ), true, false ), esc_html( $type->labels->name )
+			);
+		}
+		echo '<p class="description">' . esc_html__( 'Choose which saved block content to scan. Changing this selection stops the current scan. Site filters may adjust the final list.', 'open-accessibility' ) . '</p></fieldset>';
 	}
 
 	/**

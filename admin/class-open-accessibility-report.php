@@ -308,7 +308,8 @@ class Open_Accessibility_Report {
 
 		$post_id = isset( $_POST['post_id'] ) ? (int) $_POST['post_id'] : 0;
 
-		if ( $post_id < 1 || ! current_user_can( 'edit_post', $post_id ) ) {
+		if ( $post_id < 1 || ! current_user_can( 'edit_post', $post_id )
+			|| ! in_array( get_post_type( $post_id ), Open_Accessibility_Scanner::get_post_types(), true ) ) {
 			wp_send_json_error( array( 'message' => __( 'That post could not be found.', 'open-accessibility' ) ) );
 		}
 
