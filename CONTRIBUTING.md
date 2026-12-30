@@ -36,6 +36,15 @@ own environment, note the database host and port — the test suite needs them.
 
 ## Running the tests
 
+GitHub Actions runs [Plugin CI](.github/workflows/ci.yml) on pushes, pull requests,
+tags and manual runs. It uses PHP 8.3, Node 22, MariaDB 11.4 and WordPress 7.2 with
+Ipsum. Version tags must match the stable tag in README.txt with an optional leading
+`v`. The workflow checks syntax and runs the same `composer test` command shown below.
+
+To reproduce that environment, set `WP_TESTS_WP_VERSION=7.2` before setup, use fresh
+`WP_CORE_DIR` and `WP_TESTS_DIR` directories and set `WP_DEFAULT_THEME` to `ipsum` in
+the generated wp-tests-config.php. Use a dedicated test database.
+
 The suite runs against a **real WordPress and a real database**, not stubs. That matters for the
 option layer in particular: `get_option()`, `update_option()` and `register_setting()`'s sanitize
 callback are frequently the code under test, and a stubbed environment would not reproduce their
@@ -60,7 +69,7 @@ composer test
 | Target | What it covers |
 | --- | --- |
 | `composer test:php` | PHPUnit against real WordPress. The server side. |
-| `composer test:js` | The admin report's script, executed against a synthetic DOM. |
+| `composer test:js` | Report polling and editor audit interactions in simulated environments. |
 
 The script suite exists because the server can be entirely correct while the screen is dead. PHPUnit
 can only assert the markup PHP produces, so it cannot tell you whether the polling loop terminates,

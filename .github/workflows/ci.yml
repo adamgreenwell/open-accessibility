@@ -1,0 +1,59 @@
+name: Plugin CI
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: WordPress 7.2 / Ipsum / PHP 8.3
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      db:
+        image: mariadb:11.4
+        env:
+          MARIADB_RANDOM_ROOT_PASSWORD: 'yes'
+          MARIADB_DATABASE: wordpress_test
+          MARIADB_USER: wp_test
+          MARIADB_PASSWORD: wp_test_pw
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s --health-timeout=5s --health-retries=20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check release tag against the plugin stable version
+        if: github.ref_type == 'tag'
+        run: |
+          grep -Fx "Stable tag: ${GITHUB_REF_NAME#v}" README.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mysqli, mbstring, dom
+          coverage: none
+          tools: composer
+      - name: Check PHP and JavaScript syntax
+        run: |
+          git ls-files -z '*.php' | xargs -0 -n1 php -l
+          git ls-files -z '*.js' '*.mjs' | xargs -0 -n1 node --check
+      - name: Install test dependencies
+        run: |
+          if ! command -v svn; then sudo apt-get update && sudo apt-get install -y subversion; fi
+          composer install --no-interaction --prefer-dist
+      - name: Install WordPress 7.2 with Ipsum
+        run: |
+          bash tests/install-wp-tests.sh wordpress_test wp_test wp_test_pw 127.0.0.1:3306 7.2 true
+          test -f /tmp/wordpress/wp-content/themes/ipsum/style.css
+          sed -i "s/'default'/'ipsum'/" /tmp/wordpress-tests-lib/wp-tests-config.php
+      - name: PHP and JavaScript tests including AJAX
+        run: composer test

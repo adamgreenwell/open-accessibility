@@ -371,6 +371,42 @@
 	}
 
 	/**
+	 * Resolve the target again on activation. It may have disappeared while
+	 * the debounced audit is waiting for a fresh block list.
+	 */
+	function showBlockButton( item, index ) {
+		if ( ! item.block || typeof wp.data.dispatch !== 'function' ) {
+			return null;
+		}
+
+		var editor = wp.data.select( 'core/block-editor' );
+		var actions = wp.data.dispatch( 'core/block-editor' );
+		if ( ! editor || ! editor.getBlock || ! actions || ! actions.selectBlock ) {
+			return null;
+		}
+
+		return el(
+			'button',
+			{
+				type: 'button',
+				className: 'button button-secondary open-accessibility-show-block',
+				'aria-label': sprintf(
+					/* translators: 1: finding number, 2: issue description */
+					__( 'Show me issue %1$d: %2$s', 'open-accessibility' ),
+					index + 1,
+					item.message
+				),
+				onClick: function () {
+					if ( editor.getBlock( item.block ) ) {
+						actions.selectBlock( item.block, 0 );
+					}
+				}
+			},
+			__( 'Show me', 'open-accessibility' )
+		);
+	}
+
+	/**
 	 * The results view: a summary, the findings, and what was not checked.
 	 *
 	 * Kept separate from the container that supplies blocks so the rendering can
@@ -421,7 +457,8 @@
 											item.wcag
 										)
 								  )
-								: null
+								: null,
+							showBlockButton( item, index )
 						);
 					} )
 				)
@@ -488,18 +525,9 @@
 			function refresh() {
 				var next = wp.data.select( 'core/block-editor' ).getBlocks();
 
-				// Compare each block's name and attributes, not just its id. The
-				// ids exist as soon as the editor has a block list, while the
-				// attributes arrive when the post finishes loading — so a
-				// client-id-only signature treated the empty first snapshot as
-				// final and every content-based rule silently missed everything.
-				//
-				// JSON.stringify over attributes rather than a deep compare: the
-				// values are plain scalars and strings here, and it keeps this to
-				// one pass.
-				var signature = next.map( function ( block ) {
-					return block.clientId + ':' + block.name + ':' + JSON.stringify( block.attributes || {} );
-				} ).join( '|' );
+				// Include inner blocks so correcting a nested finding refreshes
+				// the audit even when the parent attributes stay unchanged.
+				var signature = JSON.stringify( next );
 
 				if ( signature === last ) {
 					return;
