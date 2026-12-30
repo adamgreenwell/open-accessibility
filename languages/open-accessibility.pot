@@ -2,40 +2,40 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Open Accessibility 1.4.01\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/open-accessibility/\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-08-22T15:56:06+00:00\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"POT-Creation-Date: 2026-12-30T14:48:42+00:00\n"
+"Project-Id-Version: Open Accessibility 1.5.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/open-accessibility/\n"
 "X-Domain: open-accessibility\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: open-accessibility.php
+#: open-accessibility.php:3
 msgid "Open Accessibility"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: open-accessibility.php
+#: open-accessibility.php:4
 msgid "https://github.com/adamgreenwell/open-accessibility"
 msgstr ""
 
 #. Description of the plugin
-#: open-accessibility.php
+#: open-accessibility.php:5
 msgid "An open-source accessibility solution for WordPress websites, providing tools to improve usability and ensure WCAG compliance."
 msgstr ""
 
 #. Author of the plugin
-#: open-accessibility.php
+#: open-accessibility.php:9
 msgid "Adam Greenwell"
 msgstr ""
 
 #. Author URI of the plugin
-#: open-accessibility.php
+#: open-accessibility.php:10
 msgid "https://adamgreenwell.com"
 msgstr ""
 
@@ -48,7 +48,7 @@ msgid "Generating..."
 msgstr ""
 
 #: admin/class-open-accessibility-admin.php:118
-#: admin/class-open-accessibility-admin.php:813
+#: admin/class-open-accessibility-admin.php:1017
 msgid "Create Statement"
 msgstr ""
 
@@ -77,8 +77,7 @@ msgid "An error occurred. Please try again."
 msgstr ""
 
 #: admin/class-open-accessibility-admin.php:125
-#: public/class-open-accessibility-public.php:470
-#: public/partials/widget-template.php:36
+#: public/class-open-accessibility-public.php:492
 msgid "Accessibility Options"
 msgstr ""
 
@@ -90,429 +89,637 @@ msgstr ""
 msgid "Widget Preview"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:140
+#: admin/class-open-accessibility-admin.php:203
 msgid "Accessibility Settings"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:141
+#: admin/class-open-accessibility-admin.php:204
 msgid "Accessibility"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:174
-#: admin/partials/admin-display.php:65
+#: admin/class-open-accessibility-admin.php:237
+#: admin/partials/admin-display.php:66
 msgid "General Settings"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:182
-#: admin/partials/admin-display.php:73
+#: admin/class-open-accessibility-admin.php:245
+#: admin/partials/admin-display.php:74
 msgid "Widget Design"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:190
-#: admin/class-open-accessibility-admin.php:329
-#: admin/partials/admin-display.php:86
+#: admin/class-open-accessibility-admin.php:253
+#: admin/class-open-accessibility-admin.php:442
+#: admin/partials/admin-display.php:87
 msgid "Widget Position"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:198
-#: admin/partials/admin-display.php:94
+#: admin/class-open-accessibility-admin.php:261
+#: admin/partials/admin-display.php:95
 msgid "Widget Features"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:206
-#: admin/partials/admin-display.php:102
-#: includes/class-open-accessibility-statement-generator.php:60
-#: includes/class-open-accessibility-statement-generator.php:157
-#: public/class-open-accessibility-public.php:513
-#: public/class-open-accessibility-public.php:514
-#: public/partials/widget-template.php:332
+#: admin/class-open-accessibility-admin.php:269
+#: admin/partials/admin-display.php:103
+#: public/class-open-accessibility-public.php:561
+msgid "Accessibility Profiles"
+msgstr ""
+
+#: admin/class-open-accessibility-admin.php:277
+#: admin/partials/admin-display.php:111
+#: includes/class-open-accessibility-statement-generator.php:239
+#: includes/class-open-accessibility-statement-generator.php:532
+#: public/class-open-accessibility-public.php:535
+#: public/class-open-accessibility-public.php:536
 msgid "Accessibility Statement"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:214
-#: admin/partials/admin-display.php:110
+#: admin/class-open-accessibility-admin.php:285
+#: admin/partials/admin-display.php:119
 msgid "Helpful Links"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:222
-#: admin/partials/admin-display.php:144
+#: admin/class-open-accessibility-admin.php:293
+#: admin/partials/admin-display.php:147
 msgid "Advanced Settings"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:230
+#: admin/class-open-accessibility-admin.php:301
 msgid "Disable Widget"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:236
+#: admin/class-open-accessibility-admin.php:307
 msgid "Disable the accessibility widget completely"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:242
+#: admin/class-open-accessibility-admin.php:313
 msgid "Hide on Mobile"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:248
+#: admin/class-open-accessibility-admin.php:319
 msgid "Hide the accessibility widget on mobile devices"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:254
+#: admin/class-open-accessibility-admin.php:325
 msgid "Hide on Desktop"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:260
+#: admin/class-open-accessibility-admin.php:331
 msgid "Hide the accessibility widget on desktop devices"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:267
+#: admin/class-open-accessibility-admin.php:338
 msgid "Widget Icon"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:275
+#: admin/class-open-accessibility-admin.php:346
 msgid "Icon Size"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:282
+#: admin/class-open-accessibility-admin.php:353
 msgid "Small"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:283
+#: admin/class-open-accessibility-admin.php:354
 msgid "Medium"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:284
+#: admin/class-open-accessibility-admin.php:355
+#: public/class-open-accessibility-public.php:556
 msgid "Large"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:291
+#: admin/class-open-accessibility-admin.php:362
 msgid "Icon Color"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:303
+#: admin/class-open-accessibility-admin.php:374
 msgid "Widget Background Color"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:315
+#: admin/class-open-accessibility-admin.php:386
 msgid "Panel Title"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:322
+#: admin/class-open-accessibility-admin.php:393
 msgid "Heading shown at the top of the widget panel. Leave empty to use the default, \"Accessibility Options\"."
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:337
-#: includes/class-open-accessibility-utils.php:73
+#: admin/class-open-accessibility-admin.php:401
+#: admin/class-open-accessibility-admin.php:466
+#: public/class-open-accessibility-public.php:554
+msgid "Cursor Size"
+msgstr ""
+
+#: admin/class-open-accessibility-admin.php:409
+msgid "Default cursor"
+msgstr ""
+
+#: admin/class-open-accessibility-admin.php:410
+msgid "Large cursor"
+msgstr ""
+
+#: admin/class-open-accessibility-admin.php:411
+msgid "Extra large cursor"
+msgstr ""
+
+#: admin/class-open-accessibility-admin.php:413
+msgid "Enlarges the mouse pointer. The setting applies to the whole page, not only the widget."
+msgstr ""
+
+#: admin/class-open-accessibility-admin.php:419
+msgid "Normal colour"
+msgstr ""
+
+#. translators: %d: saturation level
+#: admin/class-open-accessibility-admin.php:422
+#, php-format
+msgid "Reduced colour, level %d"
+msgstr ""
+
+#: admin/class-open-accessibility-admin.php:427
+msgid "Saturation Level"
+msgstr ""
+
+#: admin/class-open-accessibility-admin.php:435
+msgid "Reduces colour intensity without removing it. Grayscale removes colour entirely."
+msgstr ""
+
+#: admin/class-open-accessibility-admin.php:450
 msgid "Skip to Content Link"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:338
-#: includes/class-open-accessibility-utils.php:74
+#: admin/class-open-accessibility-admin.php:451
 msgid "Contrast Modes"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:339
-#: includes/class-open-accessibility-utils.php:75
-#: public/class-open-accessibility-public.php:482
-#: public/class-open-accessibility-public.php:483
-#: public/partials/widget-template.php:129
-#: public/partials/widget-template.php:132
+#: admin/class-open-accessibility-admin.php:452
+#: public/class-open-accessibility-public.php:504
+#: public/class-open-accessibility-public.php:505
 msgid "Grayscale"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:340
-#: includes/class-open-accessibility-utils.php:76
+#: admin/class-open-accessibility-admin.php:453
 msgid "Text Size Adjustment"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:341
-#: public/class-open-accessibility-public.php:509
-#: public/class-open-accessibility-public.php:510
-#: public/partials/widget-template.php:183
+#: admin/class-open-accessibility-admin.php:454
+#: public/class-open-accessibility-public.php:531
+#: public/class-open-accessibility-public.php:532
 msgid "Letter Spacing"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:342
-#: public/class-open-accessibility-public.php:511
-#: public/class-open-accessibility-public.php:512
-#: public/partials/widget-template.php:199
+#: admin/class-open-accessibility-admin.php:455
+#: public/class-open-accessibility-public.php:533
+#: public/class-open-accessibility-public.php:534
 msgid "Word Spacing"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:343
+#: admin/class-open-accessibility-admin.php:456
 msgid "Font: Atkinson Hyperlegible"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:344
+#: admin/class-open-accessibility-admin.php:457
 msgid "Font: OpenDyslexic"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:345
-#: includes/class-open-accessibility-utils.php:78
-#: public/class-open-accessibility-public.php:491
-#: public/class-open-accessibility-public.php:492
-#: public/partials/widget-template.php:215
-#: public/partials/widget-template.php:218
+#: admin/class-open-accessibility-admin.php:458
+#: public/class-open-accessibility-public.php:513
+#: public/class-open-accessibility-public.php:514
 msgid "Links Underline"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:346
-#: includes/class-open-accessibility-utils.php:79
-#: public/class-open-accessibility-public.php:493
-#: public/class-open-accessibility-public.php:494
-#: public/partials/widget-template.php:227
-#: public/partials/widget-template.php:230
+#: admin/class-open-accessibility-admin.php:459
+#: public/class-open-accessibility-public.php:515
+#: public/class-open-accessibility-public.php:516
 msgid "Hide Images"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:347
-#: includes/class-open-accessibility-utils.php:80
-#: public/class-open-accessibility-public.php:495
-#: public/class-open-accessibility-public.php:496
-#: public/partials/widget-template.php:239
-#: public/partials/widget-template.php:242
+#: admin/class-open-accessibility-admin.php:460
+#: public/class-open-accessibility-public.php:517
+#: public/class-open-accessibility-public.php:518
 msgid "Reading Guide"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:348
-#: includes/class-open-accessibility-utils.php:81
-#: public/class-open-accessibility-public.php:497
-#: public/class-open-accessibility-public.php:498
-#: public/partials/widget-template.php:259
-#: public/partials/widget-template.php:262
+#: admin/class-open-accessibility-admin.php:461
+#: public/class-open-accessibility-public.php:519
+#: public/class-open-accessibility-public.php:520
 msgid "Reading Mask"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:349
-#: includes/class-open-accessibility-utils.php:82
-#: public/class-open-accessibility-public.php:499
-#: public/class-open-accessibility-public.php:500
-#: public/partials/widget-template.php:271
-#: public/partials/widget-template.php:274
+#: admin/class-open-accessibility-admin.php:462
+#: public/class-open-accessibility-public.php:521
+#: public/class-open-accessibility-public.php:522
 msgid "Focus Outline"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:350
-#: includes/class-open-accessibility-utils.php:83
+#: admin/class-open-accessibility-admin.php:463
 msgid "Line Height Adjustment"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:351
-#: includes/class-open-accessibility-utils.php:84
+#: admin/class-open-accessibility-admin.php:464
 msgid "Text Alignment Options"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:352
-#: includes/class-open-accessibility-utils.php:86
-#: public/class-open-accessibility-public.php:507
-#: public/class-open-accessibility-public.php:508
-#: public/partials/widget-template.php:317
-#: public/partials/widget-template.php:320
+#: admin/class-open-accessibility-admin.php:465
+#: public/class-open-accessibility-public.php:529
+#: public/class-open-accessibility-public.php:530
 msgid "Pause Animations"
 msgstr ""
 
+#: admin/class-open-accessibility-admin.php:467
+#: public/class-open-accessibility-public.php:550
+msgid "Saturation"
+msgstr ""
+
+#: admin/class-open-accessibility-admin.php:468
+#: public/class-open-accessibility-public.php:549
+msgid "Highlight Links"
+msgstr ""
+
+#: admin/class-open-accessibility-admin.php:469
+msgid "Editor Content Audit"
+msgstr ""
+
 #. translators: %s: feature name
-#: admin/class-open-accessibility-admin.php:365
+#: admin/class-open-accessibility-admin.php:482
 #, php-format
 msgid "Enable %s feature"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:373
+#. translators: %s: profile name
+#: admin/class-open-accessibility-admin.php:500
+#, php-format
+msgid "Offer the %s profile"
+msgstr ""
+
+#: admin/class-open-accessibility-admin.php:508
+msgid "No default"
+msgstr ""
+
+#: admin/class-open-accessibility-admin.php:515
+msgid "Default Profile"
+msgstr ""
+
+#: admin/class-open-accessibility-admin.php:523
+msgid "Applied to visitors who have not chosen their own settings yet. Leave as \"No default\" to start everyone from the standard settings."
+msgstr ""
+
+#: admin/class-open-accessibility-admin.php:530
 msgid "Skip to Content Element ID"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:380
+#: admin/class-open-accessibility-admin.php:537
 msgid "HTML ID of the main content element (without the # symbol)"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:387
+#: admin/class-open-accessibility-admin.php:544
 msgid "Accessibility Statement URL"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:393
+#: admin/class-open-accessibility-admin.php:550
 msgid "URL to your accessibility statement page"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:399
-#: admin/class-open-accessibility-admin.php:776
+#: admin/class-open-accessibility-admin.php:556
+#: admin/class-open-accessibility-admin.php:934
 msgid "Generate Statement"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:409
+#: admin/class-open-accessibility-admin.php:566
 msgid "Sitemap URL"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:410
+#: admin/class-open-accessibility-admin.php:567
 msgid "Link to your sitemap. Leave empty to hide this link."
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:413
+#: admin/class-open-accessibility-admin.php:570
 msgid "Help URL"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:414
+#: admin/class-open-accessibility-admin.php:571
 msgid "Link to a help or support page. Leave empty to hide this link."
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:417
+#: admin/class-open-accessibility-admin.php:574
 msgid "Feedback URL"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:418
+#: admin/class-open-accessibility-admin.php:575
 msgid "Link to an accessibility feedback form. Leave empty to hide this link."
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:439
+#: admin/class-open-accessibility-admin.php:596
 msgid "Enable Debug Mode"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:445
+#: admin/class-open-accessibility-admin.php:602
 msgid "Enable debug logging for troubleshooting"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:446
+#: admin/class-open-accessibility-admin.php:603
 msgid "When enabled, debug information will be logged to the WordPress debug.log file. Please make sure that your WordPress install also has debugging and debug logging enabled."
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:452
+#: admin/class-open-accessibility-admin.php:609
 msgid "Open Links in Same Tab"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:458
+#: admin/class-open-accessibility-admin.php:615
 msgid "Remove target=\"_blank\" so links open in the same tab"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:459
+#: admin/class-open-accessibility-admin.php:616
 msgid "Unexpected new tabs can disorient screen reader and magnifier users (WCAG 2.1 SC 3.2.5, AAA). Off by default because it changes how every link on the site behaves."
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:465
+#: admin/class-open-accessibility-admin.php:622
 msgid "Enable Usage Logging"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:471
+#: admin/class-open-accessibility-admin.php:628
 msgid "Record which widget features visitors use"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:472
+#: admin/class-open-accessibility-admin.php:629
 msgid "Off by default. Records only the feature name, the interaction, and its value — no IP address, no user agent, no visitor identifier. Even so, feature choices can imply a disability, so disclose this in your privacy policy before enabling it."
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:479
+#: admin/class-open-accessibility-admin.php:636
 msgid "Shortcode Embed"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:490
+#: admin/class-open-accessibility-admin.php:647
 msgid "Configure the general settings for the accessibility widget."
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:497
+#: admin/class-open-accessibility-admin.php:654
 msgid "Customize the appearance of the accessibility widget."
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:504
+#: admin/class-open-accessibility-admin.php:661
 msgid "Set the position of the accessibility widget on your website."
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:511
+#: admin/class-open-accessibility-admin.php:668
 msgid "Enable or disable specific accessibility features."
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:518
+#: admin/class-open-accessibility-admin.php:675
 msgid "Configure your accessibility statement."
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:527
-#: admin/partials/admin-display.php:112
+#: admin/class-open-accessibility-admin.php:684
+#: admin/partials/admin-display.php:121
 msgid "Optional links shown at the bottom of the widget panel. Each one appears only when its URL is filled in."
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:534
+#: admin/class-open-accessibility-admin.php:691
+msgid "One-click presets visitors can apply from the widget. Each profile changes several settings at once."
+msgstr ""
+
+#: admin/class-open-accessibility-admin.php:695
 msgid "Advanced settings for the accessibility widget."
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:547
+#: admin/class-open-accessibility-admin.php:708
 msgid "Use this shortcode to embed the accessibility widget in any page or post. When the shortcode is present on a page, the default fixed-position widget is automatically hidden on that page."
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:646
+#: admin/class-open-accessibility-admin.php:804
 #: admin/partials/admin-display.php:18
 msgid "Open Accessibility Logo"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:647
+#: admin/class-open-accessibility-admin.php:805
 msgid "Universal Access"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:648
+#: admin/class-open-accessibility-admin.php:806
 msgid "Accessible Icon Project"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:649
+#: admin/class-open-accessibility-admin.php:807
 msgid "Visually Impaired"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:650
+#: admin/class-open-accessibility-admin.php:808
 msgid "Service Dog"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:651
+#: admin/class-open-accessibility-admin.php:809
 msgid "International Symbol"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:754
-#: public/class-open-accessibility-public.php:505
-#: public/partials/widget-template.php:302
+#: admin/class-open-accessibility-admin.php:912
+#: public/class-open-accessibility-public.php:527
 msgid "Left"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:755
-#: public/class-open-accessibility-public.php:506
-#: public/partials/widget-template.php:308
+#: admin/class-open-accessibility-admin.php:913
+#: public/class-open-accessibility-public.php:528
 msgid "Right"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:756
+#: admin/class-open-accessibility-admin.php:914
 msgid "Bottom Left"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:757
+#: admin/class-open-accessibility-admin.php:915
 msgid "Bottom Right"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:775
+#: admin/class-open-accessibility-admin.php:933
 msgid "Generate an accessibility statement for your website."
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:783
+#: admin/class-open-accessibility-admin.php:941
 msgid "Organization/Website Name"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:789
+#: admin/class-open-accessibility-admin.php:947
 msgid "Contact Email"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:795
-#: includes/class-open-accessibility-statement-generator.php:70
+#: admin/class-open-accessibility-admin.php:953
+msgid "Standard Version"
+msgstr ""
+
+#: admin/class-open-accessibility-admin.php:955
+msgid "WCAG 2.2"
+msgstr ""
+
+#: admin/class-open-accessibility-admin.php:956
+msgid "WCAG 2.1"
+msgstr ""
+
+#: admin/class-open-accessibility-admin.php:957
+msgid "WCAG 2.0"
+msgstr ""
+
+#: admin/class-open-accessibility-admin.php:965
+#: includes/class-open-accessibility-statement-generator.php:255
 msgid "Conformance Status"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:797
-msgid "WCAG 2.1 Level A"
+#: admin/class-open-accessibility-admin.php:967
+msgid "Not assessed — no claim is made"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:798
-msgid "WCAG 2.1 Level AA"
+#: admin/class-open-accessibility-admin.php:968
+msgid "Partially conformant, Level A"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:799
-msgid "WCAG 2.1 Level AAA"
+#: admin/class-open-accessibility-admin.php:969
+msgid "Partially conformant, Level AA"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:807
+#: admin/class-open-accessibility-admin.php:970
+msgid "Partially conformant, Level AAA"
+msgstr ""
+
+#: admin/class-open-accessibility-admin.php:972
+msgid "A conformance claim should be supported by an assessment. If the site has not been assessed, leave this as \"Not assessed\"."
+msgstr ""
+
+#: admin/class-open-accessibility-admin.php:977
+msgid "Assessment Method"
+msgstr ""
+
+#: admin/class-open-accessibility-admin.php:979
+msgid "Self-evaluation"
+msgstr ""
+
+#: admin/class-open-accessibility-admin.php:980
+msgid "Third-party evaluation"
+msgstr ""
+
+#: admin/class-open-accessibility-admin.php:981
+msgid "Self-evaluation and third-party evaluation"
+msgstr ""
+
+#: admin/class-open-accessibility-admin.php:982
+msgid "No assessment carried out"
+msgstr ""
+
+#: admin/class-open-accessibility-admin.php:988
+msgid "Assessment Date"
+msgstr ""
+
+#: admin/class-open-accessibility-admin.php:989
+msgid "e.g. 2026-09-21"
+msgstr ""
+
+#: admin/class-open-accessibility-admin.php:994
+#: includes/class-open-accessibility-statement-generator.php:296
+msgid "Scope"
+msgstr ""
+
+#: admin/class-open-accessibility-admin.php:995
+msgid "Which pages or areas this statement covers, and what it excludes."
+msgstr ""
+
+#: admin/class-open-accessibility-admin.php:1002
+msgid "Cite site report findings in the limitations section"
+msgstr ""
+
+#: admin/class-open-accessibility-admin.php:1004
+msgid "Lists what the accessibility report actually found, and names the categories it cannot check."
+msgstr ""
+
+#: admin/class-open-accessibility-admin.php:1011
 msgid "Create a new page for the statement"
 msgstr ""
 
-#: admin/class-open-accessibility-admin.php:814
+#: admin/class-open-accessibility-admin.php:1018
+#: admin/class-open-accessibility-report.php:135
 msgid "Cancel"
+msgstr ""
+
+#: admin/class-open-accessibility-report.php:78
+#: admin/partials/report-display.php:26
+msgid "Accessibility Report"
+msgstr ""
+
+#: admin/class-open-accessibility-report.php:79
+msgid "Report"
+msgstr ""
+
+#: admin/class-open-accessibility-report.php:128
+msgid "Starting scan..."
+msgstr ""
+
+#: admin/class-open-accessibility-report.php:129
+msgid "Scanning..."
+msgstr ""
+
+#: admin/class-open-accessibility-report.php:130
+msgid "Rescanning..."
+msgstr ""
+
+#: admin/class-open-accessibility-report.php:131
+#: admin/partials/report-display.php:30
+msgid "Scan complete."
+msgstr ""
+
+#: admin/class-open-accessibility-report.php:132
+msgid "The scan could not be started. Please try again."
+msgstr ""
+
+#. translators: 1: posts scanned, 2: total posts.
+#: admin/class-open-accessibility-report.php:134
+#: admin/partials/report-display.php:45
+#, php-format
+msgid "%1$s of %2$s posts scanned"
+msgstr ""
+
+#: admin/class-open-accessibility-report.php:136
+#: admin/partials/report-display.php:207
+msgid "Rescan"
+msgstr ""
+
+#: admin/class-open-accessibility-report.php:137
+msgid "Rescan this post? Its stored result will be replaced."
+msgstr ""
+
+#: admin/class-open-accessibility-report.php:150
+msgid "You do not have permission to view this report."
+msgstr ""
+
+#: admin/class-open-accessibility-report.php:308
+msgid "That post could not be found."
+msgstr ""
+
+#: admin/class-open-accessibility-report.php:314
+msgid "That post could not be scanned."
+msgstr ""
+
+#: admin/class-open-accessibility-report.php:389
+msgid "Error"
+msgstr ""
+
+#: admin/class-open-accessibility-report.php:390
+msgid "Warning"
+msgstr ""
+
+#: admin/class-open-accessibility-report.php:391
+#: admin/partials/report-display.php:101
+msgid "Needs review"
+msgstr ""
+
+#: admin/class-open-accessibility-report.php:408
+#: includes/ajax/class-open-accessibility-ajax.php:38
+#: includes/ajax/class-open-accessibility-ajax.php:94
+#: includes/ajax/class-open-accessibility-ajax.php:130
+#: includes/ajax/class-open-accessibility-ajax.php:167
+msgid "Security check failed."
+msgstr ""
+
+#: admin/class-open-accessibility-report.php:412
+#: includes/ajax/class-open-accessibility-ajax.php:43
+#: includes/ajax/class-open-accessibility-ajax.php:99
+#: includes/ajax/class-open-accessibility-ajax.php:135
+msgid "You do not have permission to do this."
 msgstr ""
 
 #: admin/partials/admin-display.php:15
@@ -546,378 +753,584 @@ msgid "Features"
 msgstr ""
 
 #: admin/partials/admin-display.php:38
-msgid "Statement"
+msgid "Profiles"
 msgstr ""
 
 #: admin/partials/admin-display.php:39
-msgid "Links"
+msgid "Statement"
 msgstr ""
 
 #: admin/partials/admin-display.php:40
+msgid "Links"
+msgstr ""
+
+#: admin/partials/admin-display.php:41
 msgid "Advanced"
 msgstr ""
 
-#: admin/partials/admin-display.php:47
+#: admin/partials/admin-display.php:48
 msgid "JavaScript is required for the tabbed interface to work properly. Please enable JavaScript in your browser."
 msgstr ""
 
-#: admin/partials/admin-display.php:79
+#: admin/partials/admin-display.php:80
 msgid "Preview Widget"
 msgstr ""
 
-#: admin/partials/admin-display.php:129
+#: admin/partials/admin-display.php:138
 msgid "Debug mode is enabled"
 msgstr ""
 
-#: admin/partials/admin-display.php:131
+#: admin/partials/admin-display.php:140
 msgid "Debug mode is disabled"
 msgstr ""
 
-#: admin/partials/admin-display.php:156
+#: admin/partials/admin-display.php:159
 msgid "Resources"
 msgstr ""
 
-#: admin/partials/admin-display.php:158
+#: admin/partials/admin-display.php:161
 msgid "WCAG Guidelines"
 msgstr ""
 
-#: admin/partials/admin-display.php:159
+#: admin/partials/admin-display.php:162
 msgid "Introduction to Web Accessibility"
 msgstr ""
 
-#: admin/partials/admin-display.php:160
+#: admin/partials/admin-display.php:163
 msgid "Americans with Disabilities Act (ADA)"
 msgstr ""
 
-#: admin/partials/admin-display.php:165
+#: admin/partials/admin-display.php:168
 msgid "Disclaimer:"
 msgstr ""
 
-#: admin/partials/admin-display.php:165
+#: admin/partials/admin-display.php:168
 msgid "While this plugin helps improve your website's accessibility, it does not guarantee full compliance with all accessibility standards and regulations. Regular accessibility audits and testing with real users are recommended."
 msgstr ""
 
-#: includes/ajax/class-open-accessibility-ajax.php:42
-#: includes/ajax/class-open-accessibility-ajax.php:96
-#: includes/ajax/class-open-accessibility-ajax.php:132
-#: includes/ajax/class-open-accessibility-ajax.php:169
-#: includes/ajax/class-open-accessibility-ajax.php:220
-#: includes/ajax/class-open-accessibility-ajax.php:247
-#: includes/class-open-accessibility-statement-generator.php:36
-msgid "Security check failed."
+#: admin/partials/report-display.php:35
+msgid "Checks the saved content of your posts, pages and other public post types against a fixed set of rules. It reads what is stored, so it reports what a visitor would be served."
 msgstr ""
 
-#: includes/ajax/class-open-accessibility-ajax.php:47
-#: includes/ajax/class-open-accessibility-ajax.php:101
-#: includes/ajax/class-open-accessibility-ajax.php:137
-#: includes/ajax/class-open-accessibility-ajax.php:225
-#: includes/ajax/class-open-accessibility-ajax.php:252
-msgid "You do not have permission to do this."
+#: admin/partials/report-display.php:67
+msgid "Rescan site"
 msgstr ""
 
-#: includes/ajax/class-open-accessibility-ajax.php:78
+#: admin/partials/report-display.php:67
+msgid "Scan site"
+msgstr ""
+
+#: admin/partials/report-display.php:70
+msgid "A scan runs in the background, in batches, so it can cover a large site without timing out."
+msgstr ""
+
+#: admin/partials/report-display.php:76
+msgid "No scan has run yet. The results below are empty because nothing has been checked, not because nothing needs fixing."
+msgstr ""
+
+#: admin/partials/report-display.php:81
+msgid "Summary"
+msgstr ""
+
+#: admin/partials/report-display.php:85
+msgid "Posts scanned"
+msgstr ""
+
+#: admin/partials/report-display.php:89
+#: admin/partials/report-display.php:106
+msgid "Posts with issues"
+msgstr ""
+
+#: admin/partials/report-display.php:93
+msgid "Errors"
+msgstr ""
+
+#: admin/partials/report-display.php:97
+msgid "Warnings"
+msgstr ""
+
+#. translators: %s: the last page number.
+#: admin/partials/report-display.php:120
+#, php-format
+msgid "That page is past the end of the report. The last page is %s."
+msgstr ""
+
+#: admin/partials/report-display.php:125
+msgid "Nothing found. Every scanned post passed the rules below."
+msgstr ""
+
+#: admin/partials/report-display.php:127
+msgid "Run a scan to populate this report."
+msgstr ""
+
+#: admin/partials/report-display.php:133
+msgid "Posts with accessibility findings, most findings first."
+msgstr ""
+
+#: admin/partials/report-display.php:137
+msgid "Post"
+msgstr ""
+
+#: admin/partials/report-display.php:138
+msgid "Findings"
+msgstr ""
+
+#: admin/partials/report-display.php:139
+msgid "Breakdown"
+msgstr ""
+
+#: admin/partials/report-display.php:140
+msgid "Actions"
+msgstr ""
+
+#: admin/partials/report-display.php:174
+msgid "Show findings"
+msgstr ""
+
+#. translators: %s: WCAG success criterion, e.g. 1.1.1.
+#: admin/partials/report-display.php:187
+#, php-format
+msgid "WCAG %s"
+msgstr ""
+
+#: admin/partials/report-display.php:226
+msgid "&laquo; Previous"
+msgstr ""
+
+#: admin/partials/report-display.php:227
+msgid "Next &raquo;"
+msgstr ""
+
+#: admin/partials/report-display.php:238
+msgid "What this report does not check"
+msgstr ""
+
+#: admin/partials/report-display.php:240
+msgid "A pass here is not a claim of conformance. These categories are outside what automated rules can decide, and each needs a person:"
+msgstr ""
+
+#: admin/partials/report-display.php:248
+msgid "Rules used"
+msgstr ""
+
+#: admin/partials/report-display.php:250
+msgid "The rules this report applies."
+msgstr ""
+
+#: admin/partials/report-display.php:253
+msgid "Severity"
+msgstr ""
+
+#: admin/partials/report-display.php:254
+msgid "Finding"
+msgstr ""
+
+#: admin/partials/report-display.php:255
+msgid "WCAG"
+msgstr ""
+
+#: includes/ajax/class-open-accessibility-ajax.php:76
 msgid "Accessibility statement page created successfully."
 msgstr ""
 
 #. translators: %d: number of records
-#: includes/ajax/class-open-accessibility-ajax.php:155
+#: includes/ajax/class-open-accessibility-ajax.php:153
 #, php-format
 msgid "%d records deleted successfully."
 msgstr ""
 
-#: includes/ajax/class-open-accessibility-ajax.php:175
+#: includes/ajax/class-open-accessibility-ajax.php:173
 msgid "Usage logging is disabled."
 msgstr ""
 
-#: includes/ajax/class-open-accessibility-ajax.php:190
+#: includes/ajax/class-open-accessibility-ajax.php:188
 msgid "Missing required fields."
 msgstr ""
 
-#: includes/ajax/class-open-accessibility-ajax.php:208
+#: includes/ajax/class-open-accessibility-ajax.php:206
 msgid "Failed to log usage."
 msgstr ""
 
-#. translators: %d: number of log files
-#: includes/ajax/class-open-accessibility-ajax.php:269
+#. translators: %s: organisation name, wrapped in <strong>.
+#: includes/class-open-accessibility-statement-generator.php:242
 #, php-format
-msgid "%d log files cleared successfully."
+msgid "%s is committed to ensuring digital accessibility for people with disabilities. We are continually improving the user experience for everyone, and applying the relevant accessibility standards."
 msgstr ""
 
-#: includes/ajax/class-open-accessibility-ajax.php:272
-msgid "No log files found."
+#: includes/class-open-accessibility-statement-generator.php:257
+msgid "The Web Content Accessibility Guidelines (WCAG) defines requirements for designers and developers to improve accessibility for people with disabilities. It defines three levels of conformance: Level A, Level AA, and Level AAA."
 msgstr ""
 
-#. translators: %1$s: organization name
-#: includes/class-open-accessibility-statement-generator.php:65
+#. translators: %s: WCAG version, e.g. 2.2.
+#: includes/class-open-accessibility-statement-generator.php:262
 #, php-format
-msgid "%1$s is committed to ensuring digital accessibility for people with disabilities. We are continually improving the user experience for everyone, and applying the relevant accessibility standards."
+msgid "This website has not been assessed against WCAG %s. No conformance claim is made."
 msgstr ""
 
-#. translators: %1$s: WCAG conformance level
-#: includes/class-open-accessibility-statement-generator.php:73
+#: includes/class-open-accessibility-statement-generator.php:266
+msgid "This statement describes what is known about the site, and is published so that people can tell us where it falls short. It is not a claim that the site conforms."
+msgstr ""
+
+#. translators: 1: organisation name, 2: WCAG version, 3: conformance level.
+#: includes/class-open-accessibility-statement-generator.php:273
 #, php-format
-msgid "The Web Content Accessibility Guidelines (WCAG) defines requirements for designers and developers to improve accessibility for people with disabilities. It defines three levels of conformance: Level A, Level AA, and Level AAA. %1$s is partially conformant with WCAG 2.1 level %2$s. Partially conformant means that some parts of the content do not fully conform to the accessibility standard."
+msgid "%1$s is partially conformant with WCAG %2$s level %3$s. Partially conformant means that some parts of the content do not fully conform to the accessibility standard."
 msgstr ""
 
-#: includes/class-open-accessibility-statement-generator.php:79
+#: includes/class-open-accessibility-statement-generator.php:282
+msgid "This claim has not been verified by an audit run through this plugin. You can run a content report from the Accessibility report screen to see what it finds."
+msgstr ""
+
+#. translators: %s: site URL.
+#: includes/class-open-accessibility-statement-generator.php:303
+#, php-format
+msgid "This statement applies to the website at %s."
+msgstr ""
+
+#. translators: %s: comma-separated list of content types.
+#: includes/class-open-accessibility-statement-generator.php:322
+#, php-format
+msgid "Content covered by our accessibility checks: %s. User-generated content, such as comments and content created by visitors, is outside what we check."
+msgstr ""
+
+#: includes/class-open-accessibility-statement-generator.php:338
+msgid "Known Limitations"
+msgstr ""
+
+#: includes/class-open-accessibility-statement-generator.php:340
+msgid "Despite our best efforts, there may be some limitations. Below is what we know about, and how to tell us about anything we have missed."
+msgstr ""
+
+#: includes/class-open-accessibility-statement-generator.php:343
+msgid "This statement does not cite automated check results."
+msgstr ""
+
+#: includes/class-open-accessibility-statement-generator.php:358
+msgid "The automated checks we have run have not found any of the issues they look for."
+msgstr ""
+
+#: includes/class-open-accessibility-statement-generator.php:359
+msgid "No automated checks have been run, so no specific limitations can be listed here yet."
+msgstr ""
+
+#. translators: %s: number of pages.
+#: includes/class-open-accessibility-statement-generator.php:364
+#, php-format
+msgid "Automated checks found the following on %s of our pages. Each is a known limitation of the content as it stands:"
+msgstr ""
+
+#. translators: 1: number of occurrences, 2: what was found, 3: WCAG criterion.
+#: includes/class-open-accessibility-statement-generator.php:373
+#, php-format
+msgid "%1$s: %2$s (WCAG %3$s)"
+msgstr ""
+
+#: includes/class-open-accessibility-statement-generator.php:386
+msgid "The checks above are automated, and automated checks cannot decide everything. The following have not been checked by them and would each need a person:"
+msgstr ""
+
+#: includes/class-open-accessibility-statement-generator.php:397
+msgid "Third-party content that we embed, such as maps, videos or social media feeds, is outside what these checks cover."
+msgstr ""
+
+#: includes/class-open-accessibility-statement-generator.php:410
+msgid "Assessment Approach"
+msgstr ""
+
+#: includes/class-open-accessibility-statement-generator.php:413
+msgid "Self-evaluation: the site owner assessed the website."
+msgstr ""
+
+#: includes/class-open-accessibility-statement-generator.php:414
+msgid "Third-party evaluation: an external organisation assessed the website."
+msgstr ""
+
+#: includes/class-open-accessibility-statement-generator.php:415
+msgid "Self-evaluation and a third-party evaluation."
+msgstr ""
+
+#: includes/class-open-accessibility-statement-generator.php:416
+msgid "No assessment has been carried out."
+msgstr ""
+
+#: includes/class-open-accessibility-statement-generator.php:422
+msgid "Self-evaluation can include automated checks, such as the content report this plugin produces, and manual testing that automated checks cannot replace."
+msgstr ""
+
+#. translators: %s: date the assessment was made.
+#: includes/class-open-accessibility-statement-generator.php:428
+#, php-format
+msgid "The most recent assessment was made on %s."
+msgstr ""
+
+#: includes/class-open-accessibility-statement-generator.php:444
 msgid "Feedback"
 msgstr ""
 
-#. translators: %1$s: organization name
-#: includes/class-open-accessibility-statement-generator.php:82
+#. translators: %s: organisation name.
+#: includes/class-open-accessibility-statement-generator.php:448
 #, php-format
-msgid "We welcome your feedback on the accessibility of %1$s. Please let us know if you encounter accessibility barriers on %1$s:"
+msgid "We welcome your feedback on the accessibility of %s. Please let us know if you encounter accessibility barriers:"
 msgstr ""
 
-#. translators: %s: contact email
-#: includes/class-open-accessibility-statement-generator.php:90
+#. translators: %s: contact email address.
+#: includes/class-open-accessibility-statement-generator.php:457
 #, php-format
 msgid "Email: %s"
 msgstr ""
 
-#: includes/class-open-accessibility-statement-generator.php:95
+#. translators: %s: feedback page URL.
+#: includes/class-open-accessibility-statement-generator.php:469
+#, php-format
+msgid "Feedback form: %s"
+msgstr ""
+
+#. translators: %s: help page URL.
+#: includes/class-open-accessibility-statement-generator.php:477
+#, php-format
+msgid "Help page: %s"
+msgstr ""
+
+#: includes/class-open-accessibility-statement-generator.php:484
 msgid "We try to respond to feedback within 2 business days."
 msgstr ""
 
-#: includes/class-open-accessibility-statement-generator.php:98
-msgid "Assessment Approach"
-msgstr ""
-
-#. translators: %s: organization name
-#: includes/class-open-accessibility-statement-generator.php:101
-#, php-format
-msgid "%s assessed the accessibility of its website by the following approaches:"
-msgstr ""
-
-#: includes/class-open-accessibility-statement-generator.php:106
-msgid "Self-evaluation"
-msgstr ""
-
-#: includes/class-open-accessibility-statement-generator.php:110
+#: includes/class-open-accessibility-statement-generator.php:496
 msgid "Technical Specifications"
 msgstr ""
 
-#: includes/class-open-accessibility-statement-generator.php:111
+#: includes/class-open-accessibility-statement-generator.php:497
 msgid "Accessibility of this website relies on the following technologies to work with the particular combination of web browser and any assistive technologies or plugins installed on your computer:"
 msgstr ""
 
-#: includes/class-open-accessibility-statement-generator.php:119
+#: includes/class-open-accessibility-statement-generator.php:499
 msgid "These technologies are relied upon for conformance with the accessibility standards used."
 msgstr ""
 
-#: includes/class-open-accessibility-statement-generator.php:122
-msgid "Limitations and Alternatives"
-msgstr ""
-
-#: includes/class-open-accessibility-statement-generator.php:123
-msgid "Despite our best efforts to ensure accessibility of the website, there may be some limitations. Below is a description of known limitations, and potential solutions. Please contact us if you observe an issue not listed below."
-msgstr ""
-
-#: includes/class-open-accessibility-statement-generator.php:125
-msgid "Known limitations for the website:"
-msgstr ""
-
-#: includes/class-open-accessibility-statement-generator.php:128
-msgid "Comments from users: User-generated content may not be fully accessible. We cannot control or fix this content since it is provided by third parties."
-msgstr ""
-
-#: includes/class-open-accessibility-statement-generator.php:129
-msgid "Third-party content: We do not control the accessibility of third-party content, such as social media content, maps, or videos. We try to ensure any third-party providers we select support accessibility standards."
-msgstr ""
-
-#: includes/class-open-accessibility-statement-generator.php:133
+#: includes/class-open-accessibility-statement-generator.php:512
 msgid "Date"
 msgstr ""
 
-#. translators: %s: accessibility statement creation date
-#: includes/class-open-accessibility-statement-generator.php:136
+#. translators: %s: statement creation date.
+#: includes/class-open-accessibility-statement-generator.php:515
 #, php-format
 msgid "This statement was created on %s."
 msgstr ""
 
-#: includes/class-open-accessibility-utils.php:77
-#: public/class-open-accessibility-public.php:487
-#: public/partials/widget-template.php:161
-msgid "Readable Font"
+#: includes/class-open-accessibility-utils.php:125
+msgid "Seizure Safe"
 msgstr ""
 
-#: includes/class-open-accessibility-utils.php:85
-#: public/class-open-accessibility-public.php:519
-#: public/partials/widget-template.php:336
-msgid "Sitemap"
+#: includes/class-open-accessibility-utils.php:126
+msgid "Reduces motion and softening contrast."
 msgstr ""
 
-#: public/class-open-accessibility-public.php:471
-#: public/partials/widget-template.php:99
+#: includes/class-open-accessibility-utils.php:140
+msgid "Vision Impaired"
+msgstr ""
+
+#: includes/class-open-accessibility-utils.php:141
+msgid "Larger text with more line spacing and underlined links."
+msgstr ""
+
+#: includes/class-open-accessibility-utils.php:162
+msgid "ADHD Friendly"
+msgstr ""
+
+#: includes/class-open-accessibility-utils.php:163
+msgid "Cuts distraction with a reading mask, hidden images and paused motion."
+msgstr ""
+
+#: includes/class-open-accessibility-utils.php:178
+msgid "Blind"
+msgstr ""
+
+#: includes/class-open-accessibility-utils.php:179
+msgid "Emphasises links and focus visibility for keyboard and screen reader use."
+msgstr ""
+
+#: includes/class-open-accessibility-utils.php:193
+msgid "Epilepsy Safe"
+msgstr ""
+
+#: includes/class-open-accessibility-utils.php:194
+msgid "Pauses motion and removes colour to reduce the chance of a seizure."
+msgstr ""
+
+#: public/class-open-accessibility-public.php:493
 msgid "Reset Settings"
 msgstr ""
 
-#: public/class-open-accessibility-public.php:472
+#: public/class-open-accessibility-public.php:494
 msgid "Reset"
 msgstr ""
 
-#: public/class-open-accessibility-public.php:473
+#: public/class-open-accessibility-public.php:495
 msgid "Keyboard Navigation"
 msgstr ""
 
-#: public/class-open-accessibility-public.php:474
+#: public/class-open-accessibility-public.php:496
 msgid "Use Alt+"
 msgstr ""
 
-#: public/class-open-accessibility-public.php:475
-#: public/partials/widget-template.php:108
+#: public/class-open-accessibility-public.php:497
 msgid "Contrast"
 msgstr ""
 
-#: public/class-open-accessibility-public.php:477
-#: public/partials/widget-template.php:111
+#: public/class-open-accessibility-public.php:499
 msgid "High Contrast"
 msgstr ""
 
-#: public/class-open-accessibility-public.php:478
-#: public/partials/widget-template.php:114
+#: public/class-open-accessibility-public.php:500
 msgid "Negative Contrast"
 msgstr ""
 
-#: public/class-open-accessibility-public.php:479
-#: public/partials/widget-template.php:117
+#: public/class-open-accessibility-public.php:501
 msgid "Light Background"
 msgstr ""
 
-#: public/class-open-accessibility-public.php:480
-#: public/partials/widget-template.php:120
+#: public/class-open-accessibility-public.php:502
 msgid "Dark Background"
 msgstr ""
 
-#: public/class-open-accessibility-public.php:484
-#: public/partials/widget-template.php:141
+#: public/class-open-accessibility-public.php:506
 msgid "Text Size"
 msgstr ""
 
-#: public/class-open-accessibility-public.php:485
+#: public/class-open-accessibility-public.php:507
 msgid "Increase Text"
 msgstr ""
 
-#: public/class-open-accessibility-public.php:486
+#: public/class-open-accessibility-public.php:508
 msgid "Decrease Text"
 msgstr ""
 
-#: public/class-open-accessibility-public.php:488
-#: public/partials/widget-template.php:164
+#: public/class-open-accessibility-public.php:509
+msgid "Readable Font"
+msgstr ""
+
+#: public/class-open-accessibility-public.php:510
 msgid "Default Font"
 msgstr ""
 
-#: public/class-open-accessibility-public.php:489
-#: public/partials/widget-template.php:168
+#: public/class-open-accessibility-public.php:511
 msgid "Atkinson Hyperlegible"
 msgstr ""
 
-#: public/class-open-accessibility-public.php:490
-#: public/partials/widget-template.php:173
+#: public/class-open-accessibility-public.php:512
 msgid "OpenDyslexic"
 msgstr ""
 
-#: public/class-open-accessibility-public.php:501
-#: public/class-open-accessibility-public.php:502
-#: public/partials/widget-template.php:283
+#: public/class-open-accessibility-public.php:523
+#: public/class-open-accessibility-public.php:524
 msgid "Line Height"
 msgstr ""
 
-#: public/class-open-accessibility-public.php:503
-#: public/partials/widget-template.php:299
+#: public/class-open-accessibility-public.php:525
 msgid "Text Align"
 msgstr ""
 
-#: public/class-open-accessibility-public.php:504
-#: public/partials/widget-template.php:305
+#: public/class-open-accessibility-public.php:526
 msgid "Center"
 msgstr ""
 
-#: public/class-open-accessibility-public.php:515
+#: public/class-open-accessibility-public.php:537
 msgid "Dismiss"
 msgstr ""
 
-#: public/class-open-accessibility-public.php:516
-#: public/class-open-accessibility-public.php:548
+#: public/class-open-accessibility-public.php:538
+#: public/class-open-accessibility-public.php:606
 msgid "Skip to content"
 msgstr ""
 
-#: public/class-open-accessibility-public.php:517
-#: public/partials/widget-template.php:340
+#: public/class-open-accessibility-public.php:539
 msgid "Help"
 msgstr ""
 
-#: public/class-open-accessibility-public.php:518
-#: public/partials/widget-template.php:344
+#: public/class-open-accessibility-public.php:540
 msgid "Accessibility Feedback"
 msgstr ""
 
-#: public/partials/widget-template.php:44
-msgid "Open accessibility tools"
+#: public/class-open-accessibility-public.php:541
+msgid "Sitemap"
 msgstr ""
 
-#: public/partials/widget-template.php:91
-msgid "Close accessibility tools"
-msgstr ""
-
-#: public/partials/widget-template.php:101
-msgid "Reset All"
-msgstr ""
-
-#: public/partials/widget-template.php:144
-#: public/partials/widget-template.php:186
-#: public/partials/widget-template.php:202
-#: public/partials/widget-template.php:286
+#: public/class-open-accessibility-public.php:547
 msgid "Decrease"
 msgstr ""
 
-#: public/partials/widget-template.php:146
-msgid "Text size level"
-msgstr ""
-
-#: public/partials/widget-template.php:148
-#: public/partials/widget-template.php:190
-#: public/partials/widget-template.php:206
-#: public/partials/widget-template.php:290
+#: public/class-open-accessibility-public.php:548
 msgid "Increase"
 msgstr ""
 
-#: public/partials/widget-template.php:185
-msgid "Decrease letter spacing"
+#: public/class-open-accessibility-public.php:551
+msgid "Saturation level"
 msgstr ""
 
-#: public/partials/widget-template.php:188
+#: public/class-open-accessibility-public.php:552
+msgid "Decrease saturation"
+msgstr ""
+
+#: public/class-open-accessibility-public.php:553
+msgid "Increase saturation"
+msgstr ""
+
+#: public/class-open-accessibility-public.php:555
+msgid "Default"
+msgstr ""
+
+#: public/class-open-accessibility-public.php:557
+msgid "Extra Large"
+msgstr ""
+
+#: public/class-open-accessibility-public.php:565
+msgid "Open accessibility tools"
+msgstr ""
+
+#: public/class-open-accessibility-public.php:566
+msgid "Close accessibility tools"
+msgstr ""
+
+#: public/class-open-accessibility-public.php:567
+msgid "Hide Accessibility Panel"
+msgstr ""
+
+#: public/class-open-accessibility-public.php:568
+msgid "Text size level"
+msgstr ""
+
+#: public/class-open-accessibility-public.php:569
 msgid "Letter spacing level"
 msgstr ""
 
-#: public/partials/widget-template.php:189
-msgid "Increase letter spacing"
-msgstr ""
-
-#: public/partials/widget-template.php:201
-msgid "Decrease word spacing"
-msgstr ""
-
-#: public/partials/widget-template.php:204
+#: public/class-open-accessibility-public.php:570
 msgid "Word spacing level"
 msgstr ""
 
-#: public/partials/widget-template.php:205
-msgid "Increase word spacing"
-msgstr ""
-
-#: public/partials/widget-template.php:285
-msgid "Decrease line height"
-msgstr ""
-
-#: public/partials/widget-template.php:288
+#: public/class-open-accessibility-public.php:571
 msgid "Line height level"
 msgstr ""
 
-#: public/partials/widget-template.php:289
-msgid "Increase line height"
+#: public/class-open-accessibility-public.php:572
+msgid "Decrease letter spacing"
 msgstr ""
 
-#: public/partials/widget-template.php:370
-msgid "Hide Accessibility Panel"
+#: public/class-open-accessibility-public.php:573
+msgid "Increase letter spacing"
+msgstr ""
+
+#: public/class-open-accessibility-public.php:574
+msgid "Decrease word spacing"
+msgstr ""
+
+#: public/class-open-accessibility-public.php:575
+msgid "Increase word spacing"
+msgstr ""
+
+#: public/class-open-accessibility-public.php:576
+msgid "Decrease line height"
+msgstr ""
+
+#: public/class-open-accessibility-public.php:577
+msgid "Increase line height"
 msgstr ""
