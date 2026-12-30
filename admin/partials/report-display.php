@@ -47,7 +47,7 @@ $page_count = $total_rows > 0 ? (int) ceil( $total_rows / Open_Accessibility_Rep
 	<?php if ( ! $scanning && $totals['posts_scanned'] ) : ?>
 	<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 		<input type="hidden" name="action" value="open_accessibility_export">
-		<?php wp_nonce_field( Open_Accessibility_Export::ACTION ); ?>
+		<?php wp_nonce_field( Open_Accessibility_Export::ACTION, 'oa_export_nonce', false ); ?>
 		<p><?php esc_html_e( 'Exports can include draft and private titles you can edit. Review before sharing.', 'open-accessibility' ); ?></p>
 		<button class="button" name="format" value="pdf"><?php esc_html_e( 'Preview and save PDF', 'open-accessibility' ); ?></button>
 		<button class="button" name="format" value="csv"><?php esc_html_e( 'Download CSV', 'open-accessibility' ); ?></button>

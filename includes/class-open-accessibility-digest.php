@@ -35,7 +35,7 @@ class Open_Accessibility_Digest {
 		if ( ! current_user_can( 'manage_options' ) || ! Open_Accessibility_Utils::audits_enabled() ) {
 			wp_die( esc_html__( 'You cannot change notifications.', 'open-accessibility' ), '', array( 'response' => 403 ) );
 		}
-		check_admin_referer( self::OPTION );
+		check_admin_referer( self::OPTION, 'oa_digest_nonce' );
 		$list = empty( $_POST['enabled'] ) ? array() : self::validate( wp_unslash( $_POST['recipients'] ?? '' ) );
 		if ( false === $list ) {
 			wp_die( esc_html__( 'Enter between 1 and 20 valid email addresses.', 'open-accessibility' ), '', array( 'back_link' => true ) );
