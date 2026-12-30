@@ -205,8 +205,19 @@ class Open_Accessibility_Report {
 
 	/** Both setup and the report start one batch and resume any existing scan. */
 	public static function start_scan( $force = false, $background = false ) {
+		return Open_Accessibility_Schedule::locked( static function () use ( $force, $background ) {
+			return self::begin( $force, $background );
+		} );
+	}
+
+	private static function begin( $force, $background ) {
 		$progress = Open_Accessibility_Scanner::get_progress();
 		if ( ! empty( $progress['running'] ) ) {
+			if ( $background ) {
+				$progress['background'] = true;
+				Open_Accessibility_Scanner::set_progress( $progress );
+				Open_Accessibility_Scanner::schedule_next_batch( $progress['cursor'] );
+			}
 			return $progress;
 		}
 
@@ -296,11 +307,19 @@ class Open_Accessibility_Report {
 	public static function ajax_scan_progress() {
 		self::verify_request();
 
-		$progress = Open_Accessibility_Scanner::get_progress();
-
-		if ( ! empty( $progress['running'] ) ) {
-			$progress = self::advance_scan( $progress );
-		}
+		$progress = Open_Accessibility_Schedule::locked( static function () {
+			$state = Open_Accessibility_Scanner::get_progress();
+			if ( empty( $state['running'] ) ) {
+				return $state;
+			}
+			$next = self::advance_scan( $state );
+			if ( $state['background'] && $next['running'] ) {
+				$next['background'] = true;
+				Open_Accessibility_Scanner::set_progress( $next );
+				Open_Accessibility_Scanner::schedule_next_batch( $next['cursor'] );
+			}
+			return $next;
+		} );
 
 		wp_send_json_success( self::scan_state( $progress ) );
 	}

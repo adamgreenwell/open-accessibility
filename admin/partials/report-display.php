@@ -25,6 +25,7 @@ $page_count = $total_rows > 0 ? (int) ceil( $total_rows / Open_Accessibility_Rep
 <div class="wrap oa-report">
 	<h1><?php esc_html_e( 'Accessibility Report', 'open-accessibility' ); ?></h1>
 
+	<?php require __DIR__ . '/schedule.php'; ?>
 	<?php require __DIR__ . '/history.php'; ?>
 	<?php if ( ! Open_Accessibility_Scanner::get_post_types() ) : ?>
 		<p><?php esc_html_e( 'No content types are available. Check Report content in General settings.', 'open-accessibility' ); ?></p>

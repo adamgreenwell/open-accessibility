@@ -633,6 +633,12 @@ class Open_Accessibility_Scanner {
 	 * @param    int       $cursor Post ID to continue after.
 	 */
 	public static function run_scheduled_batch( $cursor = 0 ) {
+		Open_Accessibility_Schedule::locked( static function () use ( $cursor ) {
+			self::continue_background( $cursor );
+		} );
+	}
+
+	private static function continue_background( $cursor ) {
 		if ( ! Open_Accessibility_Utils::audits_enabled() ) {
 			return;
 		}
@@ -647,13 +653,13 @@ class Open_Accessibility_Scanner {
 		// the browser's, this flag goes false, and this returns — otherwise both
 		// drivers would scan the same posts and each would overwrite the other's
 		// progress.
-		if ( empty( $progress['background'] ) ) {
+		if ( empty( $progress['running'] ) || empty( $progress['background'] ) ) {
 			return;
 		}
 
 		// A batch queued before the browser got ahead would rewind the cursor
 		// and rescan posts that are already done.
-		if ( ! empty( $progress['running'] ) && (int) $cursor < (int) $progress['cursor'] ) {
+		if ( (int) $cursor !== (int) $progress['cursor'] ) {
 			return;
 		}
 
