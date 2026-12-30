@@ -11,7 +11,7 @@ class Open_Accessibility_Export {
 		if ( ! self::allowed() ) {
 			wp_die( esc_html__( 'You cannot export this report.', 'open-accessibility' ), '', array( 'response' => 403 ) );
 		}
-		check_admin_referer( self::ACTION );
+		check_admin_referer( self::ACTION, 'oa_export_nonce' );
 		nocache_headers();
 		$meta = self::summary();
 		if ( 'csv' === ( $_POST['format'] ?? '' ) ) {

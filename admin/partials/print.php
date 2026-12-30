@@ -6,6 +6,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title><?php esc_html_e( 'Accessibility report', 'open-accessibility' ); ?></title>
 <style>
+@media (prefers-reduced-motion: no-preference) {
+	@view-transition { navigation: auto; }
+}
 @page { margin: 18mm; }
 body { max-width: 46rem; margin: 2rem auto; padding: 0 1rem; color: #142d42; font: 11pt/1.45 system-ui, sans-serif; overflow-wrap: anywhere; }
 h1 { font-size: 24pt; margin: .4em 0; }

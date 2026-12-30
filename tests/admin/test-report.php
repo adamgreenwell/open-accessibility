@@ -431,6 +431,17 @@ class Test_Report extends OA_TestCase {
 		return $html;
 	}
 
+	public function test_report_forms_have_distinct_controls_and_nonce_ids() {
+		$id = self::factory()->post->create( array( 'post_content' => self::image_without_alt() ) );
+		Open_Accessibility_Scanner::scan_post( $id );
+		$html = $this->render_report();
+		foreach ( array( 'oa_schedule_nonce', 'oa_digest_nonce', 'oa_export_nonce' ) as $nonce ) {
+			$this->assertStringContainsString( 'id="' . $nonce . '"', $html );
+		}
+		preg_match_all( '/\sid="([^"]+)"/', $html, $matches );
+		$this->assertSame( $matches[1], array_unique( $matches[1] ) );
+	}
+
 	/**
 	 * The screen renders, and renders something.
 	 *

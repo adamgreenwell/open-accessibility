@@ -64,7 +64,7 @@ class Open_Accessibility_Schedule {
 		if ( ! current_user_can( 'manage_options' ) || ! Open_Accessibility_Utils::audits_enabled() ) {
 			wp_die( esc_html__( 'You cannot schedule scans.', 'open-accessibility' ), '', array( 'response' => 403 ) );
 		}
-		check_admin_referer( self::OPTION );
+		check_admin_referer( self::OPTION, 'oa_schedule_nonce' );
 		$frequency = $_POST['frequency'] ?? '';
 		$hour = filter_var( $_POST['hour'] ?? '', FILTER_VALIDATE_INT );
 		if ( ! in_array( $frequency, array( 'off', 'weekly', 'monthly' ), true ) || false === $hour || $hour < 0 || $hour > 23 ) {
