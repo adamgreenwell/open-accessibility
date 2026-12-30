@@ -56,6 +56,7 @@ class Open_Accessibility_Schedule {
 
 	public static function deactivate() {
 		wp_clear_scheduled_hook( self::HOOK );
+		wp_clear_scheduled_hook( Open_Accessibility_Digest::RETRY );
 		Open_Accessibility_Scanner::reset_scan();
 	}
 

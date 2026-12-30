@@ -41,6 +41,10 @@ if ( isset( $options['statement_url'] ) && ! empty( $options['statement_url'] ) 
 wp_clear_scheduled_hook( 'open_accessibility_due' );
 delete_option( 'open_accessibility_schedule' );
 
+wp_clear_scheduled_hook( 'open_accessibility_retry_digest' );
+delete_option( 'open_accessibility_recipients' );
+delete_option( 'open_accessibility_digest_delivery' );
+
 // Delete all plugin options
 delete_option( 'open_accessibility_scope' );
 delete_option( 'open_accessibility_mode' );
