@@ -347,6 +347,7 @@ class Open_Accessibility_Scanner {
 			$cursor   = $batch['next'];
 		} while ( ! $batch['complete'] );
 
+		Open_Accessibility_History::record( wp_generate_uuid4(), $scanned );
 		return $scanned;
 	}
 
@@ -558,7 +559,10 @@ class Open_Accessibility_Scanner {
 	 * @param    array     $state Progress state.
 	 */
 	public static function set_progress( $state ) {
-		update_option( self::OPTION_PROGRESS, $state, false );
+		$saved = update_option( self::OPTION_PROGRESS, $state, false );
+		if ( $saved && ! empty( $state['finished'] ) && empty( $state['running'] ) && ! empty( $state['run'] ) ) {
+			Open_Accessibility_History::record( $state['run'], $state['scanned'] );
+		}
 	}
 
 	/**
@@ -725,6 +729,7 @@ class Open_Accessibility_Scanner {
 		global $wpdb;
 
 		self::clear_progress();
+		delete_option( 'open_accessibility_history' );
 
 		$removed = $wpdb->query(
 			$wpdb->prepare(
