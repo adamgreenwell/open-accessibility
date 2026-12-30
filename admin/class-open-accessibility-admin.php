@@ -143,7 +143,7 @@ class Open_Accessibility_Admin {
 	 * @since    1.4.2
 	 */
 	public function enqueue_block_editor_assets() {
-		if ( ! Open_Accessibility_Utils::get_options()['enable_editor_audit'] ) {
+		if ( ! Open_Accessibility_Utils::audits_enabled() || ! Open_Accessibility_Utils::get_options()['enable_editor_audit'] ) {
 			return;
 		}
 
@@ -293,6 +293,18 @@ class Open_Accessibility_Admin {
 			__('Advanced Settings', 'open-accessibility'),
 			array($this, 'advanced_section_callback'),
 			'open-accessibility-settings'
+		);
+
+		register_setting( 'open_accessibility_options_group', 'open_accessibility_mode', array(
+			'sanitize_callback' => array( 'Open_Accessibility_Utils', 'sanitize_mode' ),
+		) );
+		add_settings_field(
+			'open_accessibility_mode',
+			__( 'Plugin mode', 'open-accessibility' ),
+			array( 'Open_Accessibility_Utils', 'mode_field' ),
+			'open-accessibility-settings',
+			'open_accessibility_general',
+			array( 'label_for' => 'open_accessibility_mode' )
 		);
 
 		// General Settings fields

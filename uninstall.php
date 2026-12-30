@@ -39,5 +39,6 @@ if ( isset( $options['statement_url'] ) && ! empty( $options['statement_url'] ) 
 }
 
 // Delete all plugin options
+delete_option( 'open_accessibility_mode' );
 delete_option( 'open_accessibility_options' );
 delete_option( 'open_accessibility_db_version' );

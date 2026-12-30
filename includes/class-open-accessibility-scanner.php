@@ -611,6 +611,10 @@ class Open_Accessibility_Scanner {
 	 * @param    int       $cursor Post ID to continue after.
 	 */
 	public static function run_scheduled_batch( $cursor = 0 ) {
+		if ( ! Open_Accessibility_Utils::audits_enabled() ) {
+			return;
+		}
+
 		$progress = self::get_progress();
 
 		// Only continue a scan that still belongs to the background.
@@ -651,8 +655,17 @@ class Open_Accessibility_Scanner {
 	 * @since    1.4.2
 	 */
 	public static function init() {
+		add_action( 'update_option_open_accessibility_mode', array( __CLASS__, 'stop_if_disabled' ), 10, 0 );
+		add_action( 'add_option_open_accessibility_mode', array( __CLASS__, 'stop_if_disabled' ), 10, 0 );
 		add_action( 'open_accessibility_scan_batch', array( __CLASS__, 'run_scheduled_batch' ) );
 		add_action( 'save_post', array( __CLASS__, 'invalidate_on_save' ), 10, 1 );
+	}
+
+	public static function stop_if_disabled() {
+		if ( ! Open_Accessibility_Utils::audits_enabled() ) {
+			self::clear_scheduled_batches();
+			self::clear_progress();
+		}
 	}
 
 	/**

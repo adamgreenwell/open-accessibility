@@ -69,6 +69,10 @@ class Open_Accessibility_Public {
 	 * @since    1.0.0
 	 */
 	public function enqueue_styles() {
+		if ( ! Open_Accessibility_Utils::visitor_tools_enabled() ) {
+			return;
+		}
+
 		// Debug paths only if plugin debug is enabled and WP_DEBUG_LOG is enabled
 		if ($this->is_debug_enabled && defined('WP_DEBUG') && WP_DEBUG && defined('WP_DEBUG_LOG') && WP_DEBUG_LOG) {
 			error_log('Loading CSS from: ' . OPEN_ACCESSIBILITY_ASSETS_URL . 'css/open-accessibility-public.css');
@@ -101,6 +105,10 @@ class Open_Accessibility_Public {
 	 * @since    1.0.0
 	 */
 	public function enqueue_scripts() {
+		if ( ! Open_Accessibility_Utils::visitor_tools_enabled() ) {
+			return;
+		}
+
 		// Debug paths only if plugin debug is enabled and WP_DEBUG_LOG is enabled
 		if ($this->is_debug_enabled && defined('WP_DEBUG') && WP_DEBUG && defined('WP_DEBUG_LOG') && WP_DEBUG_LOG) {
 			error_log('Loading JS from: ' . OPEN_ACCESSIBILITY_ASSETS_URL . 'js/open-accessibility-public.js');
@@ -595,6 +603,10 @@ class Open_Accessibility_Public {
 	 * @since    1.0.0
 	 */
 	public function add_skip_to_content_link() {
+		if ( ! Open_Accessibility_Utils::visitor_tools_enabled() ) {
+			return;
+		}
+
 		if (!$this->get_option('enable_skip_to_content', true)) {
 			return;
 		}
@@ -614,6 +626,10 @@ class Open_Accessibility_Public {
 	 * @since    1.0.0
 	 */
 	public function render_accessibility_widget() {
+		if ( ! Open_Accessibility_Utils::visitor_tools_enabled() ) {
+			return;
+		}
+
 		// Check if widget is enabled
 		if ($this->get_option('disable_widget', false)) {
 			return;

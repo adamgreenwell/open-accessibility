@@ -73,6 +73,10 @@ class Open_Accessibility_Report {
 	 * @since    1.4.2
 	 */
 	public static function add_report_page() {
+		if ( ! Open_Accessibility_Utils::audits_enabled() ) {
+			return;
+		}
+
 		add_submenu_page(
 			'open-accessibility-settings',
 			__( 'Accessibility Report', 'open-accessibility' ),
@@ -408,7 +412,7 @@ class Open_Accessibility_Report {
 			wp_send_json_error( array( 'message' => __( 'Security check failed.', 'open-accessibility' ) ), 403 );
 		}
 
-		if ( ! current_user_can( self::CAPABILITY ) ) {
+		if ( ! Open_Accessibility_Utils::audits_enabled() || ! current_user_can( self::CAPABILITY ) ) {
 			wp_send_json_error( array( 'message' => __( 'You do not have permission to do this.', 'open-accessibility' ) ), 403 );
 		}
 	}
